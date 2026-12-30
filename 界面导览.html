@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrivateLink Next 2.4 · 离线导览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf5ee;color:#442f2b;font:16px/1.55 "Microsoft YaHei UI",sans-serif}
+main{max-width:1160px;margin:auto;padding:18px 24px}header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}strong{font-size:20px}small{color:#735044}nav{margin:16px 0}button{font:inherit;background:white;color:inherit;cursor:pointer;border:1px solid #e2cebb;padding:7px 16px;border-radius:7px}
+button:hover,button:focus-visible{border-color:#99482e}button[aria-current=true],#next{background:#99482e;color:white;border-color:#99482e}
+figure{display:grid;place-items:center;margin:0 auto;background:#eee1d3;border-radius:12px;padding:14px}img{display:block;max-width:100%;max-height:65vh;box-shadow:0 6px 16px #442f2b1f}
+footer{margin-top:16px}p{flex:1;margin:0;min-width:240px}a{color:#99482e}
+section{background:#442f2b;color:#fff;padding:16px 20px;border-radius:14px;margin:14px 0}section header{font-size:14px;color:#fbe3c9}section button{font-size:14px;color:white;background:#845b48;border:0}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:10px}article div{border-radius:9px;background:#5e4138;padding:10px 14px;font-size:14px}b{float:right}svg{width:100%;height:58px;display:block;margin-top:8px}
+</style>
+<main>
+<header><strong>PrivateLink Next 2.4</strong><small>离线截图导览 · 模拟节点 · 不会连接服务器</small></header>
+<section><header>最近 60 秒 · 模拟数据，不读取当前网络<button id="pause">暂停演示</button></header><article></article></section>
+<nav aria-label="选择页面"></nav>
+<figure><a target="_blank" title="查看原始大小"><img alt=""></a></figure>
+<footer><p aria-live="polite"></p><button id="prev">上一步</button><button id="next">下一步 →</button></footer>
+</main>
+<script>
+const pages=[
+["首次使用","welcome","三个入口任选一个。已有节点时选导入，只有自己管理 VPS 才需要配置服务器。"],
+["链接或文件","import","核对协议、服务器地址和端口后再验证。重复的链接会合并。"],
+["自建服务器","setup","这是另一条可选路径。如果已有可用节点，可以跳过。SSH 端口单独填写，确认主机指纹后再继续。"],
+["准备连接","ready","选择节点和模式。整台电脑模式需要管理员权限，重新打开后请再次确认节点。"],
+["连接成功","preview","验证通过后可以复制出口 IP、立即检查或断开。图中的延迟和 IP 均为示例。"],
+["一键诊断","doctor","示例中有一个组件需要恢复。断开后点击一键修复，程序会重新校验文件。"],["日志管理","journal","按级别、分类或关键词缩小范围。选中事件会暂停自动刷新，导出只包含筛选后的摘要。"],
+["紧凑窗口","compact","小窗口下自动隐藏侧栏。放大窗口可以查看更多信息。"],
+["连接失败","retry","先看标题下方的原因和建议。切换节点或运行模式后可以重新连接。"]
+];
+const $=s=>document.querySelector(s);let current=0;
+pages.forEach(([label],i)=>{let b=document.createElement("button");b.textContent=label;b.onclick=()=>show(i);$("nav").append(b)});
+function show(i){current=(i+pages.length)%pages.length;let [label,file,note]=pages[current];
+$("a").href=$("img").src=file+".png";$("img").alt=label;$("p").textContent=note;
+[...$("nav").children].forEach((b,j)=>b.setAttribute("aria-current",j===current));
+$("#next").textContent=current===pages.length-1?"回到首页":"下一步 →"}
+$("#prev").onclick=()=>show(current-1);$("#next").onclick=()=>show(current+1);
+document.onkeydown=e=>{if(e.key==="ArrowRight")show(current+1);if(e.key==="ArrowLeft")show(current-1)};show(0)
+const plot=$("article"),pause=$("#pause");
+let t=60,paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function render(){
+ plot.innerHTML=["↓ 下载速度","↑ 上传速度","活动连接"].map((label,i)=>{
+ const color=["#ffc18c","#ffbaca","#dfe8ab"][i];
+ const data=Array.from({length:61},(_,k)=>{const x=t+k+i*33;return (.51+.19*Math.sin(x/5)+.16*Math.cos(x/2.1)+.09*Math.sin(x*1.6))*[16,3,80][i]});
+ const points=data.map((v,k)=>k*5+","+(57-54*v/[16,3,80][i])).join(" ");
+ return '<div style="color:'+color+'"><b>'+data[60].toFixed(i===2?0:2)+(i===2?"":" MiB/s")+'</b>'+label+'<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,60 '+points+' 300,60" fill="currentColor" opacity=".13"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="'+points+'"/></svg></div>'
+ }).join("");
+ pause.textContent=paused?"继续演示":"暂停演示"
+}
+pause.onclick=()=>{paused=!paused;render()};render();setInterval(()=>{if(!paused&&!document.hidden){t++;render()}},1000);
+</script></html>
+

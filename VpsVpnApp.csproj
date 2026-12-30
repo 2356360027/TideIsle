@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PrivateLink</AssemblyName>
+    <RootNamespace>VpsVpnApp</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>PrivateLink.ico</ApplicationIcon>
+    <Version>2.4.0</Version>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(FriendPackage)' == 'true'">
+    <ApplicationManifest>app.friend.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- AppInfo.Build: lets app.log tell which build was running. -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>BuildTime</_Parameter1>
+      <_Parameter2>$([System.DateTime]::Now.ToString("yyyy-MM-dd HH:mm"))</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
+    <EmbeddedResource Include="scripts\server\privatelink-bootstrap.sh" LogicalName="Setup.bootstrap" />
+    <EmbeddedResource Include="scripts\server\privatelink-hy2.sh" LogicalName="Setup.hy2" />
+    <EmbeddedResource Include="runtime\sing-box.exe" LogicalName="Setup.sing-box.exe" />
+    <EmbeddedResource Include="runtime\wintun.dll" LogicalName="Setup.wintun.dll" />
+    <EmbeddedResource Include="PrivateLink.ico" LogicalName="Setup.icon" />
+    <Compile Remove="tests\**\*.cs" />
+    <Compile Remove="work\**\*.cs" />
+    <InternalsVisibleTo Include="PrivateLink.LayoutTests" />
+    <EmbeddedResource Include="Core\Rules\geosite-cn.srs" LogicalName="PrivateLink.Rules.geosite-cn.srs" />
+    <EmbeddedResource Include="Core\Rules\geosite-noncn.srs" LogicalName="PrivateLink.Rules.geosite-noncn.srs" />
+    <EmbeddedResource Include="Core\Rules\geoip-cn.srs" LogicalName="PrivateLink.Rules.geoip-cn.srs" />
+    <None Include="PrivateLink.ico" ExcludeFromSingleFile="true" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="'$(FriendPackage)' != 'true'" />
+    <None Include="runtime\**" ExcludeFromSingleFile="true" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="'$(FriendPackage)' != 'true'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(FriendPackage)' == 'true'">
+    <EmbeddedResource Include="PrivateLink.ico" LogicalName="PrivateLink.Bundle.PrivateLink.ico" />
+    <EmbeddedResource Include="$(FriendPayloadDirectory)\sing-box.exe" LogicalName="PrivateLink.Bundle.sing-box.exe" />
+    <EmbeddedResource Include="$(FriendPayloadDirectory)\wintun.dll" LogicalName="PrivateLink.Bundle.wintun.dll" />
+    <EmbeddedResource Include="$(FriendPayloadDirectory)\client-tun.json" LogicalName="PrivateLink.Bundle.client-tun.json" />
+  </ItemGroup>
+  <Target Name="ValidateFriendPackage" BeforeTargets="PrepareForBuild" Condition="'$(FriendPackage)' == 'true'">
+    <Error Condition="'$(FriendPayloadDirectory)' == ''" Text="FriendPackage requires an explicitly prepared, private payload directory." />
+  </Target>
+</Project>
