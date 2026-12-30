@@ -2,18 +2,18 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrivateLink Next 2.4 · 离线导览</title>
+<link rel="icon" href="tide.png"><title>汐屿 TideIsle 2.5.0 · 离线导览</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf5ee;color:#442f2b;font:16px/1.55 "Microsoft YaHei UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#162c44;font:16px/1.55 "Microsoft YaHei UI",sans-serif}
 main{max-width:1160px;margin:auto;padding:18px 24px}header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header{justify-content:space-between}strong{font-size:20px}small{color:#735044}nav{margin:16px 0}button{font:inherit;background:white;color:inherit;cursor:pointer;border:1px solid #e2cebb;padding:7px 16px;border-radius:7px}
-button:hover,button:focus-visible{border-color:#99482e}button[aria-current=true],#next{background:#99482e;color:white;border-color:#99482e}
-figure{display:grid;place-items:center;margin:0 auto;background:#eee1d3;border-radius:12px;padding:14px}img{display:block;max-width:100%;max-height:65vh;box-shadow:0 6px 16px #442f2b1f}
-footer{margin-top:16px}p{flex:1;margin:0;min-width:240px}a{color:#99482e}
-section{background:#442f2b;color:#fff;padding:16px 20px;border-radius:14px;margin:14px 0}section header{font-size:14px;color:#fbe3c9}section button{font-size:14px;color:white;background:#845b48;border:0}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:10px}article div{border-radius:9px;background:#5e4138;padding:10px 14px;font-size:14px}b{float:right}svg{width:100%;height:58px;display:block;margin-top:8px}
+header{justify-content:space-between}strong{font-size:20px;background:url(tide.png) no-repeat left center/32px;padding:6px 0 6px 42px}small{color:#4a6070}nav{margin:16px 0}button{font:inherit;background:white;color:inherit;cursor:pointer;border:1px solid #d3dfe1;padding:7px 16px;border-radius:7px}
+button:hover,button:focus-visible{border-color:#10656c}button[aria-current=true],#next{background:#10656c;color:white;border-color:#10656c}
+figure{display:grid;place-items:center;margin:0 auto;background:#dde8e9;border-radius:12px;padding:14px}img{display:block;max-width:100%;max-height:65vh;box-shadow:0 6px 16px #162c441f}
+footer{margin-top:16px}p{flex:1;margin:0;min-width:240px}a{color:#10656c}
+section{background:#162c44;color:#fff;padding:16px 20px;border-radius:14px;margin:14px 0}section header{font-size:14px;color:#e8f5f8}section button{font-size:14px;color:white;background:#285983;border:0}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:10px}article div{border-radius:9px;background:#234963;padding:10px 14px;font-size:14px}b{float:right}svg{width:100%;height:58px;display:block;margin-top:8px}
 </style>
 <main>
-<header><strong>PrivateLink Next 2.4</strong><small>离线截图导览 · 模拟节点 · 不会连接服务器</small></header>
+<header><strong>汐屿 TideIsle 2.5.0</strong><small>离线截图导览 · 模拟节点 · 不会连接服务器</small></header>
 <section><header>最近 60 秒 · 模拟数据，不读取当前网络<button id="pause">暂停演示</button></header><article></article></section>
 <nav aria-label="选择页面"></nav>
 <figure><a target="_blank" title="查看原始大小"><img alt=""></a></figure>
@@ -42,7 +42,7 @@ const plot=$("article"),pause=$("#pause");
 let t=60,paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function render(){
  plot.innerHTML=["↓ 下载速度","↑ 上传速度","活动连接"].map((label,i)=>{
- const color=["#ffc18c","#ffbaca","#dfe8ab"][i];
+ const color=["#8ee3d0","#a9cafa","#ffac94"][i];
  const data=Array.from({length:61},(_,k)=>{const x=t+k+i*33;return (.51+.19*Math.sin(x/5)+.16*Math.cos(x/2.1)+.09*Math.sin(x*1.6))*[16,3,80][i]});
  const points=data.map((v,k)=>k*5+","+(57-54*v/[16,3,80][i])).join(" ");
  return '<div style="color:'+color+'"><b>'+data[60].toFixed(i===2?0:2)+(i===2?"":" MiB/s")+'</b>'+label+'<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,60 '+points+' 300,60" fill="currentColor" opacity=".13"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="'+points+'"/></svg></div>'
@@ -51,4 +51,5 @@ function render(){
 }
 pause.onclick=()=>{paused=!paused;render()};render();setInterval(()=>{if(!paused&&!document.hidden){t++;render()}},1000);
 </script></html>
+
 

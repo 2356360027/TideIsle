@@ -1,132 +1,98 @@
-# PrivateLink Next 2.4
+<p align="center"><img src="tide.png" width="96" alt="海岛与落日"></p>
 
-Windows 10 / 11 x64 桌面客户端。前往 [Releases](https://github.com/2356360027/PrivateLink-Next/releases) 获取便携版，解压到独立可写目录后运行。请先完全退出其他版本。构建未签名，下载后请核对 SHA256SUMS.txt。
+# 汐屿 TideIsle
 
-[快速开始](快速开始.txt) · [新版使用说明](新版使用说明.md) · [稳定性验证](稳定性验证.md)
+**2.5.0 · Windows 10 / 11 x64 · 自建服务器网络客户端**
 
-![暖色连接中心，模拟数据](preview.png)
+汐屿把导入节点、配置自有 VPS、检查环境、连接和排查故障放在一个桌面应用里。它适合已有可信节点、或愿意自己管理服务器的人。应用不附送节点、账号或流量。原项目名为 PrivateLink Next，旧版与新版各自存放数据。
 
-主界面下方的「一键诊断」会检查组件、节点、网卡和权限。已连接时还会复查出口。断开后可一键恢复缺失或损坏的运行组件。排查其他问题时，可在「日志管理」导出摘要。源码不含运行目录、日志和个人节点。下载源码后运行 scripts/Download-Runtime.ps1 准备依赖，再运行 scripts/Build-App.ps1。已有节点无需重新部署服务器。
+[下载 2.5.0](https://github.com/2356360027/PrivateLink-Next/releases/tag/v2.5.0) · [快速开始](快速开始.txt) · [操作手册](新版使用说明.md) · [版本记录](CHANGELOG.md) · [验证范围](稳定性验证.md)
 
-## 上游项目资料
+![汐屿连接中心，显示模拟节点和示例流量](preview.png)
 
-# PrivateLink — 自建 VPS Windows 桌面客户端（干净源码版）
+## 选哪个文件
 
-PrivateLink 是基于 `sing-box 1.14` 打造的 Windows 10/11 (x64) 桌面安全隧道客户端，专为自建海外 VPS 使用。
+| 文件 | 适合谁 | 使用方式 |
+| --- | --- | --- |
+| [TideIsle-2.5.0-win-x64.msi](https://github.com/2356360027/PrivateLink-Next/releases/download/v2.5.0/TideIsle-2.5.0-win-x64.msi) | 希望从开始菜单打开的用户 | 双击安装到当前用户目录，在开始菜单搜索 TideIsle |
+| [TideIsle-2.5.0-win-x64.zip](https://github.com/2356360027/PrivateLink-Next/releases/download/v2.5.0/TideIsle-2.5.0-win-x64.zip) | 想保留旧版本、独立试用的人 | 完整解压到新建的可写目录，双击 TideIsle.exe |
+| [SHA256SUMS.txt](https://github.com/2356360027/PrivateLink-Next/releases/download/v2.5.0/SHA256SUMS.txt) | 所有下载者 | 核对 MSI、ZIP 或程序本体的 SHA-256 |
+| GitHub 的 Source code | 要阅读或修改项目的人 | 包含源码、测试、截图与界面导览，需自行构建 |
 
-> **隐私说明**：本源码包不包含任何预设节点、IP、密码、密钥、证书、日志或个人数据。你购买自己的 VPS 后，把整个源码文件夹交给 AI 助手即可全自动完成服务端部署、节点校验和客户端构建。
-
----
-
-## 核心特性
-
-- **多协议直连 + 同 IP 自动回退**：原生支持 **Hysteria2（QUIC/UDP + 端口跳跃 + 证书公钥固定）**、**VLESS REALITY（Vision / h2mux 连接池自动切换）** 和 **TUIC（BBR + 原生 UDP 转发 + 证书公钥固定）**。同一 VPS 导入多个协议时，连接失败会自动回退到同 IP 的其他已存协议。
-- **双模式运行**：
-  - **TUN 全局模式（推荐）**：以管理员身份运行，创建独立 `PrivateLink` 虚拟网卡（`198.19.0.1/30`），自动接管全机流量与 DNS，检测与其他软件 198.18.x.x 全局 TUN 的冲突。
-  - **系统代理模式**：监听本机 `127.0.0.1:17891`，自动设置并带崩溃租约恢复 Windows 系统代理与局域网旁路列表。
-- **高精度国内外分流（全自动）**：
-  - 内置并经 SHA-256 校验的三份本地二进制规则集（`geosite-cn` + `geosite-noncn` + `geoip-cn`），国内站点与国内 IP 本地直连，不绕路、不消耗 VPS 流量。
-  - 国内域名走加密阿里 DoH（`223.5.5.5`）并内置腾讯 DNSPod DoH（`120.53.53.53`）黑洞/异常容灾切换；海外域名走隧道内加密 Cloudflare DoH（`1.1.1.1`），零国内 DNS 泄露。
-  - TUN 模式对海外域名启用 FakeIP（`198.19.128.0/17`），连接/断开自动刷新 Windows DNS 缓存。
-- **IPv4/IPv6 双栈与防旁路泄漏**：连接前预检自动探测 VPS 是否支持公网 IPv6；支持时启用双栈，仅 IPv4 时若本机有公网 IPv6 则在 TUN 本地拦截防旁路泄漏。
-- **安全与隐私防护**：
-  - 节点凭据使用 Windows DPAPI 加密存储在 `data\profiles.dpapi`（仅当前 Windows 账户可解密）。
-  - 所有本地端口与控制接口仅监听 `127.0.0.1`，连接前强制校验配置（拒绝局域网监听、明文 DNS 或非 TLS 出站）。
-  - 内置 Edge `WebRtcIPHandlingUrl` 策略写入与“启动防护 Edge”独立配置窗口，限制 WebRTC 绕过代理泄漏真实 IP。
-  - 连接前使用独立带认证回环核心预检出口 IP（需至少两家独立服务一致返回所选 VPS IPv4），连接后每 30 秒复核出口并在异常时自动故障断开。
-
----
-
-## 快速上手：买了 VPS 后直接发给 AI 配置
-
-### 1. 准备条件
-
-1. **一台海外 Linux VPS**：推荐 **Ubuntu 24.04 / 22.04** 或 **Debian 12**（`x86_64` 或 `arm64` 均可），具有 `root` SSH 登录权限。
-   - 如 VPS 厂商自带云防火墙 / 安全组，请放行：**TCP 443、TCP 8443、UDP 443、UDP 20000–20999**（若额外开通 TUIC 再放行 **UDP 8445**）。
-2. **本机 Windows 10/11 (x64)**：安装 [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)（在终端运行 `dotnet --version` 应显示 `8.x`）。
-3. **AI 编程助手**：任意支持终端操作的 AI 工具（如 Antigravity、Claude Code、Cursor、Codex、Windsurf 等），打开解压后的本源码文件夹。
-
-### 2. 复制以下提示词发给 AI
-
-将下方括号内信息替换为你刚购买的 VPS 信息，直接发送给 AI 即可：
-
-```text
-请阅读项目根目录的 AI_SETUP_GUIDE.md，按里面的完整流程帮我把这台新 VPS 的 PrivateLink 服务端和本机 Windows 客户端全部配置好：
-- VPS 公网 IPv4：<你的 VPS IP>
-- SSH 端口：<默认 22 或厂商给的端口>
-- SSH 用户：root
-- 登录方式：<我会在终端/弹窗输入密码，或 SSH 私钥路径>
-
-要求：
-1. 在 VPS 上部署 VLESS REALITY (Vision + h2mux) 和 Hysteria2（UDP 443 + 端口跳跃 20000-20999），并开启 BBR 优化；
-2. 准备好本机 runtime（sing-box.exe 和 wintun.dll），编译 PrivateLink 到 .\app 目录；
-3. 对每个节点做独立出口预检，通过后导入加密节点目录（默认首选 Hysteria2，保留 VLESS 作为自动回退），清理本机明文凭据文件；
-4. 不要在聊天记录或代码文件里输出密码、私钥或完整分享链接，不要改动我的 SSH 配置。
-```
-
-> **提示**：安全起见，建议通过 SSH 密钥或由 AI 在需要时引导你交互输入密码，不要把 root 密码或节点分享链接提交到任何公开仓库。
-
----
-
-## 手动构建与日常使用
-
-如果你已经通过服务端脚本拿到了分享链接（`hysteria2://...`、`vless://...`、`tuic://...`）：
+发行版自带 .NET 运行环境、SSH.NET、sing-box 1.14.0 和 Wintun 0.14.1，无需安装开发工具。构建未进行代码签名。请从可信发布页下载并核对文件，若来源或校验结果有疑问请停止安装。可在下载目录运行以下命令查看校验值。
 
 ```powershell
-# 1. 下载并校验官方 sing-box 1.14.0 和 Wintun 0.14.1（如直连 GitHub 慢，见 AI_SETUP_GUIDE.md 的 VPS 中转方案）
-.\scripts\Download-Runtime.ps1
-
-# 2. 编译并安装到 .\app 目录（可选加 -CreateDesktopShortcut 创建桌面快捷方式）
-.\scripts\Build-App.ps1 -CreateDesktopShortcut
-
-# 3. 命令行预检并导入节点（或直接打开 .\app\PrivateLink.exe 点击“导入配置”粘贴分享链接）
-.\scripts\Import-Node.ps1 -MetadataPath <服务端下载的私密元数据JSON> -Name "我的 VPS · Hysteria2"
-
-# 4. 运行离线单元测试（验证路由规则、加密存储、QUIC 连接池、WebRTC 校验等）
-dotnet build .\tests\PrivateLink.LayoutTests.csproj -c Release -p:UseAppHost=false -o .\bin\layout-tests
-dotnet .\bin\layout-tests\PrivateLink.LayoutTests.dll --test
+Get-FileHash .\TideIsle-2.5.0-win-x64.msi -Algorithm SHA256
 ```
 
-打开 `.\app\PrivateLink.exe`（TUN 模式需要 UAC 管理员授权）：
-- 在“节点档案”中选择已导入的节点，点击 **连接安全隧道**。
-- 可使用 **导入配置** 导入剪贴板或文件中的 `hysteria2://`、`vless://`、`tuic://` 链接或 sing-box JSON；使用 **复制分享链接** 导出当前节点。
-- 关闭窗口会最小化到右下角系统托盘，彻底退出请右键托盘图标选择 **退出**。
+## 第一次连接
 
----
+![首次启动和三种配置入口](welcome.png)
 
-## 项目结构
+1. **先准备访问方式。** 有旧版、分享链接或配置文件时不用部署服务器。只有新购且尚未配置的 VPS 才需要用到服务器向导。
+2. **选择一个入口。** 使用原 Windows 账户导入旧节点，或粘贴来自可信来源的链接、选择节点文件。检查服务器和端口后进行验证。自建服务器用户需从云厂商核对 SSH 主机指纹，检查预检结果再确认部署。云安全组可能需要单独放行。
+3. **选运行模式。** 整台电脑模式使用 TUN，需要管理员权限。仅希望支持系统代理的应用使用时可选代理模式。国内和局域网流量默认直连。
+4. **点击一键连接。** 等出口验证成功后再开始使用。看到“待复查”表示当前出口暂时无法确认。关闭已连接的窗口会隐藏到托盘，完全停止请点“断开并退出”。
 
-```text
-├── AI_SETUP_GUIDE.md           # 给 AI 的完整端到端部署与排错执行手册
-├── AGENTS.md / CLAUDE.md       # AI 助手自动加载入口与安全红线
-├── VpsVpnApp.csproj            # .NET 8 Windows 桌面客户端项目文件
-├── Program.cs                  # 主流程、连接状态机、配置校验与系统代理管理
-├── MainForm.Layout.cs          # WinForms 自适应高 DPI 界面布局
-├── Core/                       # 核心逻辑（协议解析、分流规则、QUIC 会话池、预检、DPAPI 存储等）
-│   ├── Rules/                  # 内置经 SHA-256 校验的三份二进制规则集 (.srs)
-│   └── NodeImporterCli.cs      # 无界面预检与 DPAPI 加密节点导入器
-├── scripts/
-│   ├── Download-Runtime.ps1    # 下载并 SHA-256 校验官方 sing-box.exe 与 wintun.dll
-│   ├── Build-App.ps1           # 构建并更新 .\app 安装目录（保留已有节点与日志）
-│   ├── Import-Node.ps1         # 预检并安全导入服务端元数据 JSON / 分享链接
-│   ├── Test-QuicPort.ps1       # 免凭据探测 VPS UDP 端口及端口跳跃可达性
-│   ├── Set-WebRtcProtection.ps1# 单独应用/恢复 Edge 防 WebRTC 泄漏策略
-│   ├── Build-RuleSets.py       # 从 SagerNet 官方规则集复现编译 Core/Rules/*.srs
-│   ├── Build-FriendPackage.ps1 # 可选：将已配置节点打包成单文件自包含 EXE 分享给家人/设备
-│   └── server/
-│       ├── privatelink-bootstrap.sh  # 新 VPS 一键安装 sing-box 1.14.0 + VLESS (Vision & h2mux)
-│       ├── privatelink-hy2.sh        # 追加 Hysteria2 (UDP + 端口跳跃 + 16 MiB 缓冲)
-│       ├── privatelink-tuic.sh       # 可选：追加 TUIC (UDP 8445, BBR, 证书固定)
-│       ├── privatelink-net.sh        # 可选：开启 BBR + fq 与高延迟 TCP 调优（带 15 分钟自动回滚）
-│       └── privatelink-ipv6.sh       # 可选：启用 VPS 公网 IPv6 与 sing-box 双栈解析
-└── tests/                      # 离线与可选在线回归测试套件
+### 从 PrivateLink 升级或退回
+
+先断开并从托盘完全退出旧版。不要把新文件覆盖到原文件夹。使用同一 Windows 账户点击“导入旧节点”，核对来源后再复制。支持识别原版和 Next 2.1 至 2.4 的标准目录。若安装位置相距较远，请手选旧程序旁的 `data\profiles.dpapi`。程序不会替你清除旧档案。切回旧版时也请先退出汐屿。
+
+安装版位于 `%LOCALAPPDATA%\TideIsle`，在 Windows 设置的应用列表中卸载。卸载会移除安装器登记的文件和快捷方式，后续生成的 data 与 runtime 可能保留。便携版退出后可以自行归档整个目录。加密档案依赖原 Windows 账户，请保留可重新导入的可信资料。
+
+## 如何读懂实时网络页
+
+| 指标 | 含义 |
+| --- | --- |
+| 下载、上传 | 最近 60 秒的核心计数差。前台约每秒更新，后台降低频率。计数重置、缺样或长间隔时曲线留空 |
+| 活动连接 | 核心报告的连接数，不能用来统计人数 |
+| 链路延迟 | 展示节点往返和隧道首包。侧栏保留最近 20 次样本，缺测不等于丢包 |
+| 连接时长、累计流量 | 核心运行期间的统计，可能包含直连和内部转发，重启后可能归零，不能与服务器账单直接比较 |
+
+## 故障处理
+
+![一键诊断示例](doctor.png)
+
+| 现象 | 建议操作 |
+| --- | --- |
+| 无法连接或提示缺组件 | 点“一键诊断”。缺失或校验失败时先断开，再点“一键修复”，从内置资源恢复并复检 |
+| 查不到旧节点 | 检查 Windows 登录账户和原版目录，手动选择档案。文件无法读取时先备份，避免覆盖 |
+| 已连接但某个程序不通 | 确认它是否遵循系统代理，查看“立即检查”的结果，必要时断开后切换模式 |
+| 出口检测超时 | 先检查 Wi-Fi 或网线。应用保留隧道并按 8、15、30 秒间隔复查。确认出口不符时断开，普通网络可能恢复 |
+| 统计暂无数据 | 稍等两次采样。统计接口失败时自动重试，无需为曲线单独重连 |
+| 核心反复退出 | 有限次数自动重连后停止，检查运行组件和其他代理客户端。需要帮助时导出日志摘要 |
+
+“日志管理”支持级别、分类和关键词筛选。选中事件后暂停自动刷新。导出的摘要只保留时间、级别、分类和事件类型。原始日志和截图仍可能包含环境信息，分享前请检查。每份日志约 1 MiB，轮换保留两份。
+
+## 权限、边界和数据
+
+- 节点档案使用 Windows DPAPI。不要上传 data、runtime、完整分享链接、SSH 材料或带节点的自定义分发包。
+- “配置服务器”会在明确确认后操作所选 VPS。“一键修复”只恢复本机运行组件。已连接时诊断会复查出口，可能触发保护性断开。
+- 流量面板读取带鉴权的本机回环接口。连接与健康检查会请求外部出口检测服务。主动开启防护 Edge 前会征求同意，策略可能在程序关闭后保留。
+- 自建 VPS 的服务端仍使用 PrivateLink 脚本和原协议。已有节点无需因更名重装。服务端部署和运维细节见 [部署指南](AI_SETUP_GUIDE.md)。
+
+## 开发和复测
+
+使用 Windows x64、.NET 8 SDK 和 PowerShell 7。在全新源码目录中运行以下命令。运行组件只从受信来源准备并校验，不随 Git 存储。
+
+```powershell
+./scripts/Download-Runtime.ps1
+./scripts/Build-App.ps1 -Destination ./app
+dotnet run --project tests -c Release -- --test
+dotnet run --project tests -c Release -- --soak
+dotnet run --project tests -c Release -- --loopback-monitor
+./scripts/Pack-Release.ps1 -App ./app -Output ./dist
 ```
 
----
+打包使用 Windows Installer 和 makecab，输出目录需为新目录。保持内部程序集 PrivateLink.dll、规则资源和命令行工具名称，兼容原构建流程。主程序入口已更新为 TideIsle.exe。仓库根目录的「界面导览.html」可离线查看九个页面，图表使用模拟数据。
 
-## 常见问题
+| 路径 | 职责 |
+| --- | --- |
+| Program.cs、MainForm.*.cs、TideArt.cs | 连接生命周期、窗口布局、诊断、日志和图标 |
+| Core/ | 节点、网络配置、链路检测、重试策略和本机统计 |
+| scripts/ | 获取组件、构建程序、生成 MSI 和 ZIP |
+| scripts/server/ | 自建服务端脚本，不参与本机离线浏览 |
+| tests/ | 布局、引导、配置、连接池、故障注入和本机回环测试 |
+| notices/ | 发行组件来源和随附许可说明 |
 
-- **连接 TUN 时提示检测到另一个全局代理网卡（198.18.x.x）**：请先关闭其他代理软件的 TUN / 虚拟网卡模式，或将 PrivateLink 切换为“系统代理模式”。
-- **Windows 网络图标显示“无 Internet 访问”但网页正常**：属于 Windows NCSI 对虚拟 TUN 网卡的常见误报，以客户端显示的出口 IP 和实际访问为准。
-- **需要把已配置好的客户端做成单文件 EXE 发给其他 Windows 电脑**：在 `.\app` 导入并测通节点后，使用 PowerShell 7 运行 `pwsh -NoProfile -File .\scripts\Build-FriendPackage.ps1`，会在 `dist\friend-时间戳\` 生成自带运行库和首项节点凭据的单文件 `PrivateLink-Friend.exe`（注意：单文件 EXE 内含节点凭据，切勿公开传播）。
-
+本版未进行真实 VPS 端到端、物理断网或长时间公网压力验证。历史模拟的具体范围见验证报告。

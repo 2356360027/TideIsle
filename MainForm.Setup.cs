@@ -114,7 +114,8 @@ internal sealed partial class MainForm
             _local = environment;
             _import = import;
             var server = import == null && !environment;
-            Text = "PrivateLink Next   /   设置助手";
+            Icon = new Icon(SetupRuntime.Resource("icon"));
+            Text = "汐屿 TideIsle   /   设置助手";
             AutoScaleDimensions = new SizeF(96,96);
             AutoScaleMode = AutoScaleMode.Dpi;
             Font = new Font("Microsoft YaHei UI", 10);
@@ -363,3 +364,4 @@ internal sealed partial class MainForm
         }
     }
 }
+

@@ -4,10 +4,10 @@ namespace VpsVpnApp;
 
 internal sealed partial class MainForm
 {
-    private static readonly Color PageBackground = Color.FromArgb(250,245,238);
-    private static readonly Color TextPrimary = Color.FromArgb(66,46,40);
-    private static readonly Color TextMuted = Color.FromArgb(111,86,73);
-    private static readonly Color Accent = Color.FromArgb(255,193,140);
+    private static readonly Color PageBackground = Color.FromArgb(243,246,245);
+    private static readonly Color TextPrimary = Color.FromArgb(23,49,73);
+    private static readonly Color TextMuted = Color.FromArgb(74,96,112);
+    private static readonly Color Accent = Color.FromArgb(142,227,208);
 
     private void InitializeLayout()
     {
@@ -15,7 +15,8 @@ internal sealed partial class MainForm
         AutoScaleDimensions = new SizeF(96, 96);
         AutoScaleMode = AutoScaleMode.Dpi;
         Font = new Font("Microsoft YaHei UI", 9F);
-        Text = "PrivateLink Next 2.4  ·  连接中心";
+        Icon = new Icon(SetupRuntime.Resource("icon"));
+        Text = "汐屿 TideIsle 2.5  ·  连接中心";
         BackColor = PageBackground;
         ClientSize = new Size(1120, 720);
         MinimumSize = new Size(720, 480);
@@ -141,7 +142,7 @@ internal sealed partial class MainForm
         float step = _trend.Width / 20f;
         var top = Math.Max(1, _history.Max() ?? 1);
         int i = 20 - _history.Count;
-        using var grid = new Pen(Color.FromArgb(134,97,79));
+        using var grid = new Pen(Color.FromArgb(68,102,129));
         using var bars = new SolidBrush(Accent);
         for (int j = 1; j <= 3; j++)
             e.Graphics.DrawLine(grid, 0, j * (_trend.Height - 1) / 3, _trend.Width, j * (_trend.Height - 1) / 3);
@@ -162,12 +163,12 @@ internal sealed partial class MainForm
         sidebar.Padding = new Padding(20, 30, 20, 22);
         var brand = Across();
         brand.Controls.Add(new Art("brand"){ Size=new Size(34,34), Margin=new Padding(0,0,8,0), Anchor=AnchorStyles.Left },0,0);
-        var wordmark = TextLabel("PrivateLink",14,Color.White,FontStyle.Bold);
+        var wordmark = TextLabel("汐屿",16,Color.White,FontStyle.Bold);
         wordmark.TextAlign=ContentAlignment.MiddleLeft;
         brand.Controls.Add(wordmark,1,0);
         AddRow(sidebar, brand, 8);
-        AddRow(sidebar, TextLabel("               N E X T    2.4",8,Accent,FontStyle.Bold),40);
-        var dim = Color.FromArgb(228,204,184);
+        AddRow(sidebar, TextLabel("               T I D E I S L E   2.5",8,Accent,FontStyle.Bold),40);
+        var dim = Color.FromArgb(189,211,221);
         AddRow(_steps, TextLabel("连接步骤", 9, dim), 14);
         foreach (var label in new[]{ _stepOne, _stepTwo, _stepThree })
         {
@@ -193,17 +194,17 @@ internal sealed partial class MainForm
         AddRow(sidebar, new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty });
         sidebar.RowStyles[^1].SizeType = SizeType.Percent;
         sidebar.RowStyles[^1].Height = 100;
-        AddRow(sidebar, new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Color.FromArgb(117,84,70) }, 14);
+        AddRow(sidebar, new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Color.FromArgb(54,85,108) }, 14);
         ConfigureLabel(_closeHint, "", 8.5F, dim);
         AddRow(sidebar, _closeHint, 10);
-        AddRow(sidebar, TextLabel("PrivateLink Next\n构建 " + AppInfo.Build, 8, Color.FromArgb(218,186,162)));
+        AddRow(sidebar, TextLabel("汐屿 TideIsle\n构建 " + AppInfo.Build, 8, Color.FromArgb(163,191,209)));
         return sidebar;
     }
 
     private Control BuildConnectionCard()
     {
         var card = Card("ConnectionCard", new Padding(22, 15, 22, 14));
-        card.BackColor = Color.FromArgb(94,65,56);
+        card.BackColor = Color.FromArgb(35,73,99);
         var columns = new TableLayoutPanel
         {
             Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
@@ -216,16 +217,16 @@ internal sealed partial class MainForm
         status.Padding = new Padding(0, 0, 16, 0);
         ConfigureLabel(_activeName, "连接状态", 9, Accent, FontStyle.Bold);
         AddRow(status, _activeName, 4);
-        ConfigureLabel(_state, "●  未连接", 21, Color.FromArgb(250,226,202), FontStyle.Bold);
+        ConfigureLabel(_state, "●  未连接", 21, Color.FromArgb(232,245,248), FontStyle.Bold);
         AddRow(status, _state, 4);
-        ConfigureLabel(_ip, "出口 IP  ·  未检测", 10, Color.FromArgb(250,226,202));
+        ConfigureLabel(_ip, "出口 IP  ·  未检测", 10, Color.FromArgb(232,245,248));
         AddRow(status, _ip, 4);
-        ConfigureLabel(_lastChecked, "尚未检查网络", 8.5F, Color.FromArgb(236,208,187));
+        ConfigureLabel(_lastChecked, "尚未检查网络", 8.5F, Color.FromArgb(197,222,231));
         AddRow(status, _lastChecked);
         columns.Controls.Add(status, 0, 0);
 
         var settings = Stack();
-        AddRow(settings, TextLabel("运行模式", 9, Color.FromArgb(250,226,202), FontStyle.Bold), 6);
+        AddRow(settings, TextLabel("运行模式", 9, Color.FromArgb(232,245,248), FontStyle.Bold), 6);
         _mode.Name = "ConnectionMode";
         _mode.AccessibleName = "运行模式";
         _mode.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -236,7 +237,7 @@ internal sealed partial class MainForm
         AddRow(settings, _mode, 6);
         ConfigureLabel(_lockedMode,"",13,Color.White,FontStyle.Bold);
         AddRow(settings,_lockedMode,6);
-        ConfigureLabel(_modeHint, "", 8.5F, Color.FromArgb(236,208,187));
+        ConfigureLabel(_modeHint, "", 8.5F, Color.FromArgb(197,222,231));
         AddRow(settings, _modeHint, 12);
         var actions = ActionRow();
         ConfigureButton(_connect, "一键连接", primary: true);
@@ -249,12 +250,12 @@ internal sealed partial class MainForm
         columns.Controls.Add(settings, 1, 0);
         AddRow(card, columns, 8);
 
-        ConfigureLabel(_latency, "链路延迟  ·  未测量", 8.5F, Color.FromArgb(236,208,187));
+        ConfigureLabel(_latency, "链路延迟  ·  未测量", 8.5F, Color.FromArgb(197,222,231));
         AddRow(card, _latency, 10);
         var tools = ActionRow();
         _launchEdgeAfterConnect.Text = "连接后打开防护 Edge（会设置 WebRTC 防护策略）";
         _launchEdgeAfterConnect.AutoSize = true;
-        _launchEdgeAfterConnect.ForeColor = Color.FromArgb(250,226,202);
+        _launchEdgeAfterConnect.ForeColor = Color.FromArgb(232,245,248);
         _launchEdgeAfterConnect.Margin = new Padding(0, 7, 18, 7);
         ConfigureButton(_edge, "启动防护 Edge");
         ConfigureButton(_check, "立即检查");
@@ -334,10 +335,10 @@ internal sealed partial class MainForm
         _log.ScrollBars = ScrollBars.Both;
         _log.Dock = DockStyle.Fill;
         _log.MinimumSize = new Size(0, 84);
-        _log.BackColor = Color.FromArgb(255,250,244);
+        _log.BackColor = Color.FromArgb(248,251,250);
         _log.BorderStyle = BorderStyle.None;
         _log.Font = new Font("Consolas", 9F);
-        _log.ForeColor = Color.FromArgb(93,64,51);
+        _log.ForeColor = Color.FromArgb(57,82,109);
         AddRow(card, _log);
         card.RowStyles[^1].SizeType = SizeType.Percent;
         card.RowStyles[^1].Height = 100;
@@ -401,13 +402,14 @@ internal sealed partial class MainForm
         button.Padding = new Padding(12, 5, 12, 5);
         button.Margin = new Padding(0, 0, 8, 0);
         button.BackColor = primary ? Accent : Color.White;
-        button.ForeColor = primary ? Color.FromArgb(67,36,23) : TextPrimary;
+        button.ForeColor = primary ? Color.FromArgb(15,47,59) : TextPrimary;
         button.FlatStyle = FlatStyle.Flat;
         button.FlatAppearance.BorderSize = primary ? 0 : 1;
-        button.FlatAppearance.BorderColor = Color.FromArgb(229,213,199);
-        button.FlatAppearance.MouseOverBackColor = primary ? Color.FromArgb(255,176,116) : Color.FromArgb(255,241,226);
+        button.FlatAppearance.BorderColor = Color.FromArgb(211,223,225);
+        button.FlatAppearance.MouseOverBackColor = primary ? Color.FromArgb(113,218,198) : Color.FromArgb(223,242,238);
         button.Font = new Font("Microsoft YaHei UI", 9F, primary ? FontStyle.Bold : FontStyle.Regular);
         button.Cursor = Cursors.Hand;
     }
 }
+
 

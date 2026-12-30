@@ -13,9 +13,9 @@ internal sealed partial class MainForm
     private readonly TableLayoutPanel _traffic = Stack();
     private readonly Spark[] _plots =
     [
-        new("↓   下载速度",Color.FromArgb(177,76,42),p=>p.Down),
-        new("↑   上传速度",Color.FromArgb(154,75,99),p=>p.Up),
-        new("活动连接",Color.FromArgb(115,107,39),p=>p.Active)
+        new("↓   下载速度",Color.FromArgb(0,119,119),p=>p.Down),
+        new("↑   上传速度",Color.FromArgb(56,91,158),p=>p.Up),
+        new("活动连接",Color.FromArgb(182,74,52),p=>p.Active)
     ];
 
     private Control BuildTraffic()
@@ -132,7 +132,7 @@ internal sealed partial class MainForm
             TextRenderer.DrawText(g,_value,value,new Point(pad,(int)(29*s)),Ink);
             float bottom=Height-14*s,top=65*s;
             if(bottom<=top || Width<3*pad)return;
-            using var grid=new Pen(Color.FromArgb(238,226,213),s);
+            using var grid=new Pen(Color.FromArgb(224,235,236),s);
             for(int y=0;y<=2;y++)
             {
                 float line=top+(bottom-top)*y/2;

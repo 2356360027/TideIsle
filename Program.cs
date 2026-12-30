@@ -15,7 +15,7 @@ internal static class Program
 {
     internal static bool OtherClientRunning()
     {
-        var clients = Process.GetProcessesByName("PrivateLink");
+        var clients = Process.GetProcessesByName("PrivateLink").Concat(Process.GetProcessesByName("TideIsle")).ToArray();
         try { return clients.Any(p => p.Id != Environment.ProcessId); }
         finally { foreach (var client in clients) client.Dispose(); }
     }
@@ -68,7 +68,7 @@ internal static class Program
                 try
                 {
                     using var parent = Process.GetProcessById(parentId);
-                    if (parent.ProcessName == "PrivateLink" && parent.Id != Environment.ProcessId)
+                    if ((parent.ProcessName is "PrivateLink" or "TideIsle") && parent.Id != Environment.ProcessId)
                         parent.WaitForExit(8000);
                 }
                 catch (ArgumentException) { }
@@ -79,7 +79,7 @@ internal static class Program
             if (!FriendPackage.IsEnabled && instance is null) return 0;
             if (OtherClientRunning())
             {
-                MessageBox.Show("检测到其他 PrivateLink 客户端。请先从托盘退出旧版，再启动新版。当前网络设置未更改。", "PrivateLink Next");
+                MessageBox.Show("检测到其他汐屿或 PrivateLink 客户端。请先从托盘退出旧版，再启动新版。当前网络设置未更改。", "汐屿 TideIsle");
                 return 0;
             }
             var form = new MainForm();
@@ -91,7 +91,7 @@ internal static class Program
         catch (Exception ex)
         {
             if (selfTest) Console.Error.WriteLine("Package self-test failed: " + ex.GetType().Name);
-            else MessageBox.Show("启动失败：" + ex.Message, "PrivateLink", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            else MessageBox.Show("启动失败：" + ex.Message, "汐屿 TideIsle", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
     }
@@ -196,7 +196,7 @@ internal sealed partial class MainForm : Form
             {
                 _retryHint = null;
                 _state.Text = "●  未连接";
-                _state.ForeColor = Color.FromArgb(250,226,202);
+                _state.ForeColor = Color.FromArgb(232,245,248);
                 _lastChecked.Text = "准备就绪";
                 UpdateConnectionControls();
             }
@@ -296,7 +296,7 @@ internal sealed partial class MainForm : Form
             _profile = profile;
             _retryHint = null;
             _state.Text = "●  未连接";
-            _state.ForeColor = Color.FromArgb(250,226,202);
+            _state.ForeColor = Color.FromArgb(232,245,248);
             _lastChecked.Text = "准备就绪";
             _sessionProfile = null;
             SetExitIp(null);
@@ -366,7 +366,7 @@ internal sealed partial class MainForm : Form
         {
             var icon = AppIcon.Load(Path.Combine(AppPaths.Base, "PrivateLink.ico"));
             Icon = icon;
-            _tray = new NotifyIcon { Text = "PrivateLink Next", Visible = true, Icon = icon };
+            _tray = new NotifyIcon { Text = "汐屿 TideIsle", Visible = true, Icon = icon };
             var menu = new ContextMenuStrip();
             menu.Items.Add("显示窗口", null, (_, _) => ShowFromTray());
             _trayStart = menu.Items.Add("连接 VPN", null, async (_, _) => await ConnectFromUserAsync());
@@ -387,7 +387,7 @@ internal sealed partial class MainForm : Form
         // Hidden without a tray icon, the window could be neither reopened nor exited.
         if (_tray is null) return;
         Hide();
-        _tray.ShowBalloonTip(1800, "PrivateLink Next", "窗口已隐藏。双击托盘图标返回，右键可断开或退出。", ToolTipIcon.Info);
+        _tray.ShowBalloonTip(1800, "汐屿 TideIsle", "窗口已隐藏。双击托盘图标返回，右键可断开或退出。", ToolTipIcon.Info);
     }
 
     private void ShowFromTray() { Show(); WindowState = FormWindowState.Normal; Activate(); }
@@ -474,7 +474,7 @@ internal sealed partial class MainForm : Form
             _establishing = true;
             if (_closing || !_wantConnected) return false;
             if (IsCoreRunning()) return true;
-            if (Program.OtherClientRunning()) throw new InvalidOperationException("请先退出另一份 PrivateLink。");
+            if (Program.OtherClientRunning()) throw new InvalidOperationException("请先退出另一份 PrivateLink 或汐屿。");
             UpdateConnectionControls(busy: true);
             SetExitIp(null);
             _lastChecked.Text = reconnectAttempt > 0
@@ -583,7 +583,7 @@ internal sealed partial class MainForm : Form
                     cancellationToken.ThrowIfCancellationRequested();
                     if (!IsCoreRunning()) throw new InvalidOperationException("VPN 核心在连接检查期间退出。");
                     _state.Text = "●  已连接";
-                    _state.ForeColor = Color.FromArgb(197,230,156);
+                    _state.ForeColor = Color.FromArgb(152,240,212);
                     SetExitIp(ip);
                     _lastChecked.Text = "最近检查  ·  " + DateTime.Now.ToString("HH:mm:ss");
                     var transport = node.IsTuic ? $"{node.Port}/TUIC（QUIC/UDP，BBR）" : node.IsHysteria2
@@ -631,7 +631,7 @@ internal sealed partial class MainForm : Form
             if (_closing || IsDisposed) return false;
             SetExitIp(null);
             _state.Text = "●  未连接";
-            _state.ForeColor = Color.FromArgb(250,226,202);
+            _state.ForeColor = Color.FromArgb(232,245,248);
             _lastChecked.Text = "连接已取消";
             Log("连接已取消，网络设置已恢复。");
             return false;
@@ -729,7 +729,7 @@ internal sealed partial class MainForm : Form
             _restarts.Reset();
             _sessionProfile = null;
             UpdateConnectionControls(busy: true);
-            StopCore(); RestoreSystemProxy(); FlushWindowsDnsCache(); _state.Text = "●  未连接"; _state.ForeColor = Color.FromArgb(250,226,202); SetExitIp(null); _lastChecked.Text = "尚未检查网络"; Log("VPN 已断开，系统路由和代理设置已恢复。");
+            StopCore(); RestoreSystemProxy(); FlushWindowsDnsCache(); _state.Text = "●  未连接"; _state.ForeColor = Color.FromArgb(232,245,248); SetExitIp(null); _lastChecked.Text = "尚未检查网络"; Log("VPN 已断开，系统路由和代理设置已恢复。");
         }
         finally { UpdateConnectionControls(); _operationGate.Release(); }
     }
@@ -848,7 +848,7 @@ internal sealed partial class MainForm : Form
     {
         var invalid = _browserCompatibility?.Any(x => x.Status == BrowserCompatibilityStatus.InvalidXml) == true;
         _state.Text = invalid ? "●  已连接（受限）" : "●  已连接";
-        _state.ForeColor = invalid ? Color.FromArgb(255, 204, 112) : Color.FromArgb(197,230,156);
+        _state.ForeColor = invalid ? Color.FromArgb(255, 204, 112) : Color.FromArgb(152,240,212);
         if (invalid) _lastChecked.Text = "出口正常 · Bing/MSN 网页异常，请更换节点";
         else if (_browserCompatibility?.Any(x => x.Status == BrowserCompatibilityStatus.Unavailable) == true)
             _lastChecked.Text = "出口正常 · 网站可用性尚未确认";

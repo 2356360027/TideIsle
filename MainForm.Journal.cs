@@ -41,7 +41,8 @@ internal sealed partial class MainForm
         {
             _onClear=onClear;
             _preview=preview!=null;
-            Text="PrivateLink Next 2.4   /   日志管理";
+            Icon = new Icon(SetupRuntime.Resource("icon"));
+            Text="汐屿 TideIsle 2.5   /   日志管理";
             AutoScaleMode=AutoScaleMode.Dpi;
             AutoScaleDimensions=new SizeF(96,96);
             Font=new Font("Microsoft YaHei UI",9.5f);
@@ -171,7 +172,7 @@ internal sealed partial class MainForm
         private void Export()
         {
             var snapshot=_visible;
-            using var picker=new SaveFileDialog { Filter="文本摘要|*.txt",DefaultExt="txt",FileName=$"PrivateLink-summary-{DateTime.Now:yyyyMMdd-HHmmss}.txt" };
+            using var picker=new SaveFileDialog { Filter="文本摘要|*.txt",DefaultExt="txt",FileName=$"TideIsle-summary-{DateTime.Now:yyyyMMdd-HHmmss}.txt" };
             if(picker.ShowDialog(this)!=DialogResult.OK)return;
             try
             {
@@ -196,3 +197,4 @@ internal sealed partial class MainForm
         }
     }
 }
+

@@ -1,9 +1,9 @@
-<#
+﻿<#
 .SYNOPSIS
 Builds PrivateLink in Release mode and copies the app + runtime into an installation folder.
 .DESCRIPTION
 Preserves existing data/ (profiles.dpapi, logs, WebRTC policy backup) and refuses to overwrite
-while PrivateLink.exe in the target folder is still running. Works on Windows PowerShell 5.1+.
+while TideIsle.exe in the target folder is still running. Works on Windows PowerShell 5.1+.
 .EXAMPLE
 .\scripts\Build-App.ps1
 .EXAMPLE
@@ -19,15 +19,16 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $targetDir = if ($Destination) { [IO.Path]::GetFullPath($Destination) } else { Join-Path $projectRoot 'app' }
 $builtDir = Join-Path $projectRoot 'bin\Release\net8.0-windows'
-$appFiles = @('PrivateLink.exe', 'PrivateLink.dll', 'PrivateLink.pdb',
+$appFiles = @('TideIsle.exe', 'PrivateLink.dll', 'PrivateLink.pdb',
     'PrivateLink.deps.json', 'PrivateLink.runtimeconfig.json', 'PrivateLink.ico',
     'Renci.SshNet.dll','BouncyCastle.Cryptography.dll',
     'Microsoft.Extensions.Logging.Abstractions.dll','Microsoft.Extensions.DependencyInjection.Abstractions.dll')
 
 function Assert-ClientStopped {
-    if (!(Test-Path -LiteralPath (Join-Path $targetDir 'PrivateLink.exe'))) { return }
+    if (Test-Path -LiteralPath (Join-Path $targetDir 'PrivateLink.exe')) { throw 'Choose a new directory for TideIsle.' }
+    if (!(Test-Path -LiteralPath (Join-Path $targetDir 'TideIsle.exe'))) { return }
     $running = Get-CimInstance Win32_Process | Where-Object {
-        $_.Name -in @('PrivateLink.exe', 'sing-box.exe') -and
+        $_.Name -in @('TideIsle.exe', 'sing-box.exe') -and
         (!$_.ExecutablePath -or $_.ExecutablePath.StartsWith($targetDir + '\', [StringComparison]::OrdinalIgnoreCase))
     }
     if ($running) {
@@ -56,7 +57,7 @@ Assert-ClientStopped
 $null = New-Item -ItemType Directory -Path $targetDir, (Join-Path $targetDir 'runtime') -Force
 
 foreach ($name in $appFiles) {
-    $srcFile = if ($name -eq 'PrivateLink.exe') { Join-Path $single $name } else { Join-Path $builtDir $name }
+    $srcFile = if ($name -eq 'TideIsle.exe') { Join-Path $single 'PrivateLink.exe' } else { Join-Path $builtDir $name }
     if (!(Test-Path -LiteralPath $srcFile)) { throw "缺少构建产物：$name" }
     $dstFile = Join-Path $targetDir $name
     Copy-Item -LiteralPath $srcFile -Destination $dstFile -Force
@@ -86,15 +87,16 @@ foreach ($path in $preserved.Keys) {
 
 if ($CreateDesktopShortcut) {
     $desktop = [Environment]::GetFolderPath('Desktop')
-    $lnkPath = Join-Path $desktop 'PrivateLink Next.lnk'
+    $lnkPath = Join-Path $desktop 'TideIsle.lnk'
     $shell = New-Object -ComObject WScript.Shell
     $shortcut = $shell.CreateShortcut($lnkPath)
-    $shortcut.TargetPath = Join-Path $targetDir 'PrivateLink.exe'
+    $shortcut.TargetPath = Join-Path $targetDir 'TideIsle.exe'
     $shortcut.WorkingDirectory = $targetDir
     $shortcut.IconLocation = Join-Path $targetDir 'PrivateLink.ico'
-    $shortcut.Description = 'PrivateLink VPN Client'
+    $shortcut.Description = 'TideIsle'
     $shortcut.Save()
     Write-Output "PASS Desktop shortcut created: $lnkPath"
 }
 
-Write-Output "PASS PrivateLink built and installed to: $targetDir"
+Write-Output "PASS TideIsle built and installed to: $targetDir"
+

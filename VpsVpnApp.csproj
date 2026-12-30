@@ -10,7 +10,7 @@
     <RootNamespace>VpsVpnApp</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>PrivateLink.ico</ApplicationIcon>
-    <Version>2.4.0</Version>
+    <Version>2.5.0</Version><Product>汐屿 TideIsle</Product><Company>TideIsle</Company><AssemblyTitle>TideIsle</AssemblyTitle>
   </PropertyGroup>
   <PropertyGroup Condition="'$(FriendPackage)' == 'true'">
     <ApplicationManifest>app.friend.manifest</ApplicationManifest>

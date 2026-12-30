@@ -13,6 +13,27 @@ internal static class LayoutTests
         Application.SetCompatibleTextRenderingDefault(false);
         try
         {
+            if(args.Contains("--artwork"))
+            {
+                using var output=new BinaryWriter(File.Create("PrivateLink.ico"));
+                int[] sizes=[16,24,32,48,64,128,256];
+                output.Write((short)0);output.Write((short)1);output.Write((short)sizes.Length);
+                int offset=6+16*sizes.Length;
+                var blobs=new List<byte[]>();
+                foreach(int n in sizes){
+                    using var bitmap=new Bitmap(n,n);
+                    using(var g=Graphics.FromImage(bitmap)) TideArt.Paint(g,n,n,true);
+                    using var buf=new MemoryStream();
+                    bitmap.Save(buf,System.Drawing.Imaging.ImageFormat.Png);
+                    var bytes=buf.ToArray();blobs.Add(bytes);
+                    output.Write((byte)n);output.Write((byte)n);output.Write((short)0);
+                    output.Write((short)1);output.Write((short)32);output.Write(bytes.Length);output.Write(offset);
+                    offset+=bytes.Length;
+                    if(n==256)File.WriteAllBytes("tide.png",bytes);
+                }
+                foreach(var blob in blobs)output.Write(blob);
+                return 0;
+            }
             if (args.Contains("--quic-pool-test"))
             {
                 QuicPoolChecks.RunOffline();
@@ -386,7 +407,7 @@ internal static class LayoutTests
         Field<Button>(view, "_importProfile").Enabled = false;
         Field<Button>(view, "_exportProfile").Enabled = true;
         Field<Label>(view, "_state").Text = "●  已连接";
-        Field<Label>(view, "_state").ForeColor = Color.FromArgb(197,230,156);
+        Field<Label>(view, "_state").ForeColor = Color.FromArgb(152,240,212);
         Invoke(view, "SetExitIp", "203.0.113.42");
         Field<Label>(view, "_lastChecked").Text = "最近检查  ·  18:21:26";
         Field<Label>(view, "_latency").Text = "链路延迟  ·  节点 TCP 176 ms · 隧道首包 526 ms";

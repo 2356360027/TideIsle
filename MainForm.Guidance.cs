@@ -54,7 +54,7 @@ internal sealed partial class MainForm
             "1. 添加节点\n用过旧版，请先从托盘退出旧版，再点“导入旧节点”。有 VPS 可点“配置服务器”，也可以粘贴节点链接或选择配置文件。\n\n" +
             "2. 连接\n选好节点，保留“整台电脑”，点击“一键连接”。看到“已连接”后即可使用。国内和局域网流量默认直连。\n\n" +
             "3. 使用中\n连接期间关闭窗口会收进托盘，未连接时关闭即退出。双击托盘图标返回。需要切换节点或模式时，请先断开。\n\n" +
-            "4. 遇到问题\n点击“一键诊断”查看建议，组件异常时先断开再点“一键修复”。需要帮助时请在日志管理中导出筛选摘要。", "PrivateLink Next 使用帮助");
+            "4. 遇到问题\n点击“一键诊断”查看建议，组件异常时先断开再点“一键修复”。需要帮助时请在日志管理中导出筛选摘要。", "汐屿 TideIsle 使用帮助");
         _quit.Click += (_, _) => RequestExit();
     }
 
@@ -82,7 +82,7 @@ internal sealed partial class MainForm
         var here = Path.GetFullPath(folder);
         var parent = Path.GetFullPath(Path.Combine(here,".."));
         var roots = new[]{parent, Path.GetFullPath(Path.Combine(parent,".."))};
-        return roots.SelectMany(root => new[]{"PrivateLink-Next-2.3","PrivateLink-Next-2.2","PrivateLink-Next","PrivateLink-Source-Share"}
+        return roots.SelectMany(root => new[]{"PrivateLink-Next-2.4","PrivateLink-Next-2.3","PrivateLink-Next-2.2","PrivateLink-Next","PrivateLink-Source-Share"}
             .Select(name => Path.Combine(root,name,"app","data","profiles.dpapi")))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Where(path => !path.Equals(Path.Combine(here,"data","profiles.dpapi"), StringComparison.OrdinalIgnoreCase) && File.Exists(path))
@@ -108,7 +108,7 @@ internal sealed partial class MainForm
                 var sourceFolder = new FileInfo(path).Directory?.Parent?.Parent?.Name;
                 ConfigureButton(button,sourceFolder switch
                 {
-                    "PrivateLink-Next-2.3" => "PrivateLink Next 2.3", "PrivateLink-Next-2.2" => "PrivateLink Next 2.2",
+                    "PrivateLink-Next-2.4" => "PrivateLink Next 2.4", "PrivateLink-Next-2.3" => "PrivateLink Next 2.3", "PrivateLink-Next-2.2" => "PrivateLink Next 2.2",
                     "PrivateLink-Next" => "PrivateLink Next 2.1",
                     _ => "PrivateLink 原版"
                 });
@@ -172,7 +172,7 @@ internal sealed partial class MainForm
         _profileHint.Text = running || pending ? "更换节点或模式前，请先断开。" :
             _profile == null ? "请选择节点" : $"已选择 {_profile.ProtocolDisplayName}   ·   " +
             (_profiles.SelectedIndex == 0 ? "默认节点" : "可在节点管理中设为默认");
-        if (_tray != null) _tray.Text = "PrivateLink Next 2.4  ·  " + (pending ? "连接中" : running ? _failedChecks > 0 ? "等待复查" : "已连接" : "未连接");
+        if (_tray != null) _tray.Text = "汐屿 TideIsle 2.5  ·  " + (pending ? "连接中" : running ? _failedChecks > 0 ? "等待复查" : "已连接" : "未连接");
         _welcome.Visible = empty;
         _connectionCard.Visible = !empty;
         _nodeCard.Visible = !empty && (!running || pending);
@@ -219,7 +219,7 @@ internal sealed partial class MainForm
         FileNotFoundException => "请点击“一键诊断”，检查并修复内置组件。",
         _ when error.Message.Contains("管理员") => "请以管理员身份重新打开，或改选系统代理模式。",
         _ when error.Message.Contains("另一个全局代理") => "请关闭其他代理的 TUN 模式，再点击“重新连接”。",
-        _ when error.Message.Contains("另一份 PrivateLink") => "请先从系统托盘退出旧版，再重新连接。",
+        _ when error.Message.Contains("另一份 PrivateLink 或汐屿") => "请先从系统托盘退出旧版，再重新连接。",
         _ when error.Message.Contains("出口") => "出口校验未通过。请检查节点和其他代理设置，或改选其他节点。",
         _ => "请确认本机可以上网，再重新连接或换一个节点。详情见活动记录。"
     };

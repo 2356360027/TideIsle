@@ -15,9 +15,9 @@ internal sealed partial class MainForm
         window.SetBounds(Math.Clamp(window.Left,area.Left,area.Right-w),Math.Clamp(window.Top,area.Top,area.Bottom-h),w,h);
     }
 
-    private static readonly Color Ink = Color.FromArgb(66,44,36);
-    private static readonly Color Teal = Color.FromArgb(158,72,42);
-    private static readonly Color Rail = Color.FromArgb(68,47,43);
+    private static readonly Color Ink = Color.FromArgb(22,51,78);
+    private static readonly Color Teal = Color.FromArgb(16,101,108);
+    private static readonly Color Rail = Color.FromArgb(22,44,68);
     private readonly Label _closeHint = new(), _profileHint = new();
 
     private sealed class Art(string kind) : Control
@@ -27,30 +27,13 @@ internal sealed partial class MainForm
             base.OnPaint(e);
             var g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            if (kind == "map")
+            if (kind is "map" or "brand")
             {
-                g.ScaleTransform(Width / 224f, Height / 92f);
-                using var grid = new Pen(Color.FromArgb(231,212,193), 1);
-                for (int x=10; x<222; x+=12)
-                    for (int y=8; y<88; y+=12) g.DrawEllipse(grid,x,y,1,1);
-                using var faint = new Pen(Color.FromArgb(228,198,173), 1.3f);
-                for (int i=0; i<5; i++)
-                    g.DrawBezier(faint, 1, 78+i*4, 80, 22+i*5, 105, 120+i*4, 226, 25+i*5);
-                using var route = new Pen(Teal,2.4f);
-                g.DrawBezier(route,22,64,72,-6,88,78,142,32);
-                g.DrawBezier(route,142,32,165,12,179,13,204,19);
-                foreach (var point in new Point[] {new(22,64),new(142,32),new(204,19)})
-                {
-                    int x=point.X,y=point.Y;
-                    using var halo = new SolidBrush(Color.FromArgb(255,215,173));
-                    g.FillEllipse(halo,x-10,y-10,20,20);
-                    g.FillEllipse(Brushes.White,x-6,y-6,12,12);
-                    g.DrawEllipse(route,x-5,y-5,10,10);
-                }
+                TideArt.Paint(g,Width,Height,kind=="brand");
                 return;
             }
             g.ScaleTransform(Width/48f,Height/48f);
-            var color = kind == "server" ? Color.FromArgb(151,78,65) : kind=="transfer" ? Color.FromArgb(131,92,61) : Teal;
+            var color = kind == "server" ? Color.FromArgb(49,89,153) : kind=="transfer" ? Color.FromArgb(179,78,56) : Teal;
             using var brush = new SolidBrush(kind=="brand" ? Accent : Color.FromArgb(23,color));
             g.FillEllipse(brush,0,0,47,47);
             using var pen = new Pen(kind=="brand" ? Rail : color,2.2f) { StartCap=LineCap.Round, EndCap=LineCap.Round, LineJoin=LineJoin.Round };
@@ -119,13 +102,13 @@ internal sealed partial class MainForm
         button.BackColor = Teal;
         button.ForeColor = Color.White;
         button.FlatAppearance.BorderSize = 0;
-        button.FlatAppearance.MouseOverBackColor = Color.FromArgb(132,58,35);
-        button.FlatAppearance.MouseDownBackColor = Color.FromArgb(113,48,28);
+        button.FlatAppearance.MouseOverBackColor = Color.FromArgb(13,82,93);
+        button.FlatAppearance.MouseDownBackColor = Color.FromArgb(10,68,78);
     }
 
     private static void Step(Label label,bool active)
     {
-        label.ForeColor = active ? Accent : Color.FromArgb(228,206,186);
-        label.BackColor = active ? Color.FromArgb(102,68,54) : Rail;
+        label.ForeColor = active ? Accent : Color.FromArgb(203,219,228);
+        label.BackColor = active ? Color.FromArgb(35,77,96) : Rail;
     }
 }

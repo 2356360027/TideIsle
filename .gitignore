@@ -23,3 +23,6 @@ __pycache__/
 *.key
 .env*
 SHA256SUMS.txt
+
+*.msi
+*.cab

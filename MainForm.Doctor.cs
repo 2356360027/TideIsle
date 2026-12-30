@@ -76,7 +76,8 @@ internal sealed partial class MainForm
         private bool _busy;
         internal Doctor()
         {
-            Text="PrivateLink Next 2.4   /   一键诊断";
+            Icon = new Icon(SetupRuntime.Resource("icon"));
+            Text="汐屿 TideIsle 2.5   /   一键诊断";
             Font=new Font("Microsoft YaHei UI",9);
             AutoScaleMode=AutoScaleMode.Dpi;
             StartPosition=FormStartPosition.CenterParent;
@@ -123,4 +124,5 @@ internal sealed partial class MainForm
         }
     }
 }
+
 

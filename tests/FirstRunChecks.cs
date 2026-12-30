@@ -46,7 +46,7 @@ internal static class FirstRunChecks
         var redirect = typeof(FriendPackage).GetProperty(nameof(FriendPackage.BaseDirectory))!;
         var old = FriendPackage.BaseDirectory;
         var root = Directory.CreateTempSubdirectory("PL-Walk-");
-        var folders = new[]{"PrivateLink-Next-2.3","PrivateLink-Next-2.2","PrivateLink-Next","PrivateLink-Source-Share","TryNext"}.Select(x=>Path.Combine(root.FullName,x,"app")).ToArray();
+        var folders = new[]{"PrivateLink-Next-2.4","PrivateLink-Next-2.3","PrivateLink-Next-2.2","PrivateLink-Next","PrivateLink-Source-Share","TryNext"}.Select(x=>Path.Combine(root.FullName,x,"app")).ToArray();
         var node = new NodeProfile("模拟线路", "203.0.113.42",443,Guid.NewGuid().ToString(),"example.com",new string('A',43),"ab");
         try
         {
@@ -55,10 +55,10 @@ internal static class FirstRunChecks
                 Directory.CreateDirectory(folder);
                 redirect.SetValue(null,folder);
                 Check(AppPaths.Base == folder,"sandbox");
-                if (folder != folders[4]) ProfileStore.SaveAll([node]);
+                if (folder != folders[5]) ProfileStore.SaveAll([node]);
             }
-            var sources = MainForm.FindCatalogs(folders[4]);
-            Check(sources.Length == 4 && sources[0].StartsWith(folders[0]),"source discovery");
+            var sources = MainForm.FindCatalogs(folders[5]);
+            Check(sources.Length == 5 && sources[0].StartsWith(folders[0]),"source discovery");
             var before = File.ReadAllBytes(sources[0]);
             using var form = new MainForm(false);
             form.Show();
@@ -107,6 +107,6 @@ internal static class FirstRunChecks
             }
             root.Delete();
         }
-        Console.WriteLine("PASS beginner walkthrough: invalid fields, cancel, four legacy sources, import, retry, mode switch, simulated states, log visibility and close");
+        Console.WriteLine("PASS beginner walkthrough: invalid fields, cancel, five legacy sources, import, retry, mode switch, simulated states, log visibility and close");
     }
 }
