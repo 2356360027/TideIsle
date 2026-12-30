@@ -8,7 +8,7 @@
 
 Run a personal VPN on a server you rent and control.
 
-[Download Android 1.4.0 Beta 2](https://github.com/2356360027/TideIsle/raw/refs/heads/main/android/downloads/TideIsle-1.4.0-beta2-arm64.apk) · [Verify SHA-256](android/downloads/SHA256SUMS.txt) · [Windows 1.4.0 MSI](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.msi) · [Portable ZIP](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.zip)
+[Release notes](https://github.com/2356360027/TideIsle/releases/tag/v1.4.0) · [Download Android 1.4.0 Beta 2](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-beta2-arm64.apk) · [Verify SHA-256](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/SHA256SUMS.txt) · [Windows 1.4.0 MSI](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-win-x64.msi) · [Portable ZIP](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-win-x64.zip)
 
 </div>
 
@@ -24,7 +24,7 @@ The app interface is in Chinese. The labels below match the controls on your scr
 
 Use an **ARM64 phone running Android 10 or later**. The Android beta connects to an existing node. Server deployment is available on Windows.
 
-1. Download the [signed APK](https://github.com/2356360027/TideIsle/raw/refs/heads/main/android/downloads/TideIsle-1.4.0-beta2-arm64.apk) and compare its SHA-256 with the [published checksum](android/downloads/SHA256SUMS.txt). Open it to install. If prompted, allow the installer for this source temporarily.
+1. Download the [signed APK](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-beta2-arm64.apk) and compare its SHA-256 with the [published checksum](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/SHA256SUMS.txt). Open it to install. If prompted, allow the installer for this source temporarily.
 2. Tap **导入节点链接** and paste a trusted TideIsle IPv4 VLESS REALITY, Hysteria2 or TUIC link. Clear the clipboard afterwards. You can also import an encrypted `.tide` file with its separate code.
 3. Choose **智能分流** if you want split routing. Tap **一键连接** and accept the Android VPN prompt. Allow notifications to see transfer rates and disconnect from the notification shade.
 4. Disconnect before changing routing or selecting **切换或新增** to manage up to five profiles.
@@ -46,7 +46,7 @@ On one Android phone, two mainland IP check sites and four overseas sites return
 
 ## Windows
 
-On Windows 10 or 11 x64, download the [MSI](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.msi) or [portable ZIP](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.zip). These builds are unsigned. Compare the SHA-256 with the [checksum list](windows/downloads/SHA256SUMS.txt) before installing or extracting into a fresh folder. Exit any other VPN client before connecting. Open TideIsle, import a profile or use the setup wizard for your own VPS. Review the server checks and proposed changes before deploying. System proxy mode covers applications that honor the proxy. TUN mode provides wider coverage.
+On Windows 10 or 11 x64, download the [MSI](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-win-x64.msi) or [portable ZIP](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-win-x64.zip). These builds are unsigned. Compare the SHA-256 with the [checksum list](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/SHA256SUMS.txt) before installing or extracting into a fresh folder. Exit any other VPN client before connecting. Open TideIsle, import a profile or use the setup wizard for your own VPS. Review the server checks and proposed changes before deploying. System proxy mode covers applications that honor the proxy. TUN mode provides wider coverage.
 
 ![Windows setup wizard](welcome.png)
 

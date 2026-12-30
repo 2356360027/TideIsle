@@ -12,9 +12,9 @@
 
 **Windows 10 / 11 x64 · v1.4.0　|　Android 10+ ARM64 · v1.4.0 Beta 2**
 
-[Windows 安装版](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.msi) · [便携版](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.zip) · [服务器配置教程](windows/SERVER.md)
+[v1.4.0 发布说明](https://github.com/2356360027/TideIsle/releases/tag/v1.4.0) · [Windows 安装版](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-win-x64.msi) · [便携版](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-win-x64.zip) · [服务器配置教程](windows/SERVER.md)
 
-[下载 Android APK](https://github.com/2356360027/TideIsle/raw/refs/heads/main/android/downloads/TideIsle-1.4.0-beta2-arm64.apk) · [手机安装与源码](android/README.md) · [分流实测](android/ROUTING.md)
+[下载 Android APK](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-beta2-arm64.apk) · [手机安装与源码](android/README.md) · [分流实测](android/ROUTING.md)
 
 [下载安装](#下载安装)　·　[使用条件](#使用条件)　·　[快速开始](#快速开始)　·　[常见问题](#常见问题)
 
@@ -217,7 +217,7 @@ flowchart LR
 
 ### Android 手机
 
-[下载 1.4.0 Beta 2 APK](https://github.com/2356360027/TideIsle/raw/refs/heads/main/android/downloads/TideIsle-1.4.0-beta2-arm64.apk) · [SHA-256 校验](android/downloads/SHA256SUMS.txt)
+[下载 1.4.0 Beta 2 APK](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-beta2-arm64.apk) · [SHA-256 校验](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/SHA256SUMS.txt)
 
 适用于 Android 10 及以上 ARM64 手机。准备好自己的节点后，选择「导入节点链接」，再点「一键连接」并确认系统 VPN 授权。智能分流默认关闭，断开连接后可切换。详见[手机指南](android/README.md)。
 
@@ -227,9 +227,9 @@ flowchart LR
 
 | 文件 | 类型 | 适用场景 |
 | --- | --- | --- |
-| [TideIsle-1.4.0-win-x64.msi](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.msi) | 安装版 | 推荐新手，安装后从开始菜单搜索 TideIsle 1.4 |
-| [TideIsle-1.4.0-win-x64.zip](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.zip) | 免安装便携版 | 完整解压至新的可写目录，双击 TideIsle.exe |
-| [SHA256SUMS.txt](windows/downloads/SHA256SUMS.txt) | 文件校验清单 | 核对下载文件的 SHA-256 |
+| [TideIsle-1.4.0-win-x64.msi](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-win-x64.msi) | 安装版 | 推荐新手，安装后从开始菜单搜索 TideIsle 1.4 |
+| [TideIsle-1.4.0-win-x64.zip](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-win-x64.zip) | 免安装便携版 | 完整解压至新的可写目录，双击 TideIsle.exe |
+| [SHA256SUMS.txt](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/SHA256SUMS.txt) | 文件校验清单 | 核对下载文件的 SHA-256 |
 | Source code | 项目源代码 | 开发者自行构建 |
 
 本版尚未进行代码签名。请从可信发布页下载并核对校验值。安装版和便携版任选其一。
@@ -314,7 +314,7 @@ Windows 10 / 11 x64 提供正式版。Android 10 及以上 ARM64 手机可安装
 
 ## 版本更新
 
-### Windows 1.4.0 · Android 1.4.0 Beta 2
+### [Windows 1.4.0 · Android 1.4.0 Beta 2](https://github.com/2356360027/TideIsle/releases/tag/v1.4.0)
 
 [新版功能](新版功能.md) · [智能分流](智能分流.md) · [手机实测](android/ROUTING.md)
 

@@ -13,7 +13,7 @@
 
 ## 2　下载正确的文件
 
-打开 [Windows 下载目录](windows/downloads)。首次使用建议选 MSI。校验清单为 SHA256SUMS.txt。
+打开 [v1.4.0 发布页](https://github.com/2356360027/TideIsle/releases/tag/v1.4.0)，展开 Assets。首次使用建议选 MSI。校验清单为 SHA256SUMS.txt。
 
 | 看到的文件 | 应该怎么做 |
 | --- | --- |
@@ -44,7 +44,7 @@ Get-FileHash -Algorithm SHA256 .\TideIsle-1.4.0-win-x64.zip
 ## 3B　便携版
 
 1. 右键 ZIP，选择「全部解压」，解压到自己可写的全新文件夹。不要覆盖历史版本，也不要直接在压缩包内双击运行。
-2. 完全退出其他版本，打开解压目录里的 TideIsle.exe。需要时可以对这个文件再次核对 SHA256SUMS.txt 中最后一行。
+2. 完全退出其他版本，打开解压目录里的 TideIsle.exe。解压前请先核对 ZIP 文件的 SHA-256。
 3. 后续会在程序旁创建 data 与 runtime。不要在运行中移动目录，也不要把用过的目录当作干净安装包发送。
 
 ## 4　添加第一个节点

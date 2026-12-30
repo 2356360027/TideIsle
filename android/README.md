@@ -1,6 +1,6 @@
 # 汐屿 Android 1.4.0 Beta 2
 
-[简体中文首页](../README.md) · [English](../README.en.md) · [下载 APK](https://github.com/2356360027/TideIsle/raw/refs/heads/main/android/downloads/TideIsle-1.4.0-beta2-arm64.apk) · [校验值](downloads/SHA256SUMS.txt) · [实测报告](ROUTING.md)
+[简体中文首页](../README.md) · [English](../README.en.md) · [下载 APK](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/TideIsle-1.4.0-beta2-arm64.apk) · [校验值](https://github.com/2356360027/TideIsle/releases/download/v1.4.0/SHA256SUMS.txt) · [实测报告](ROUTING.md)
 
 ## 首次连接
 
