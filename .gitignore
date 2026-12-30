@@ -42,3 +42,9 @@ profiles*.json
 *.local.json
 *.db*
 
+*.jks
+*.code
+*.tide
+*.apk
+!android/downloads/TideIsle-1.4.0-beta2-arm64.apk
+!android/downloads/SHA256SUMS.txt

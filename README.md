@@ -1,3 +1,5 @@
+**简体中文** · [English](README.en.md)
+
 <div align="center">
 
 <img src="./tide.png" width="96" alt="汐屿海岛与落日图标">
@@ -8,7 +10,9 @@
 
 简单部署 · 独立节点 · 自主管理 · 稳定连接
 
-**Windows 10 / 11 x64　|　v1.0.0　|　中文界面**
+**Windows 10 / 11 x64 · v1.0.0　|　Android 10+ ARM64 · v1.4.0 Beta 2**
+
+[下载 Android APK](https://github.com/2356360027/TideIsle/raw/refs/heads/main/android/downloads/TideIsle-1.4.0-beta2-arm64.apk) · [手机安装与源码](android/README.md) · [分流实测](android/ROUTING.md)
 
 [下载安装](#下载安装)　·　[使用条件](#使用条件)　·　[快速开始](#快速开始)　·　[常见问题](#常见问题)
 
@@ -18,7 +22,7 @@
 
 ## 项目简介
 
-**汐屿（TideIsle）** 是一款面向个人用户的自建 VPN 桌面客户端。它把服务器配置、节点管理、网络连接和故障诊断放在一个中文图形界面里，让没有服务器运维经验的用户也能搭建自己的网络环境。
+**汐屿（TideIsle）** 是一款面向个人用户的自建 VPN 工具。它把服务器配置、节点管理、网络连接和故障诊断放在一个中文图形界面里，让没有服务器运维经验的用户也能搭建自己的网络环境。
 
 租用一台符合条件的云服务器（VPS）后，你可以跟随软件内置的向导，依次检查服务器环境、确认部署、验证节点并建立连接。常规流程无需手写配置文件、使用 Linux 命令或单独安装 SSH 客户端。云厂商的安全组可能仍需在控制台中设置。
 
@@ -205,6 +209,14 @@ flowchart LR
 
 ## 下载安装
 
+### Android 手机
+
+[下载 1.4.0 Beta 2 APK](https://github.com/2356360027/TideIsle/raw/refs/heads/main/android/downloads/TideIsle-1.4.0-beta2-arm64.apk) · [SHA-256 校验](android/downloads/SHA256SUMS.txt)
+
+适用于 Android 10 及以上 ARM64 手机。准备好自己的节点后，选择「导入节点链接」，再点「一键连接」并确认系统 VPN 授权。智能分流默认关闭，断开连接后可切换。详见[手机指南](android/README.md)。
+
+### Windows 电脑
+
 前往 [GitHub Releases](https://github.com/2356360027/TideIsle/releases/latest) 下载最新版本。请在 Assets 中选择安装版或便携版。
 
 | 文件 | 类型 | 适用场景 |
@@ -282,7 +294,7 @@ flowchart LR
 
 **是否支持手机和 macOS？**
 
-目前正式客户端仅支持 Windows 10 / 11 x64。
+Windows 10 / 11 x64 提供正式版。Android 10 及以上 ARM64 手机可安装[测试版](android/README.md)。暂不支持 macOS 和 iOS。
 
 **服务器需要一直开机吗？**
 
