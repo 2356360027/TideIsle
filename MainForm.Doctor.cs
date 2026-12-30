@@ -77,7 +77,7 @@ internal sealed partial class MainForm
         internal Doctor()
         {
             Icon = new Icon(SetupRuntime.Resource("icon"));
-            Text="汐屿 TideIsle 2.5   /   一键诊断";
+            Text="汐屿 TideIsle 1.0   /   一键诊断";
             Font=new Font("Microsoft YaHei UI",9);
             AutoScaleMode=AutoScaleMode.Dpi;
             StartPosition=FormStartPosition.CenterParent;

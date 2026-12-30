@@ -27,7 +27,7 @@ internal sealed partial class MainForm
         ConfigureButton(_legacy,"导入旧节点");
         ConfigureButton(_serverSetup,"配置服务器");
         AddRow(card, Choice("link","我有节点链接或配置文件","已有服务时选这里。支持 VLESS、Hysteria2、TUIC 和 sing-box。",_paste,_choose),12);
-        AddRow(card, Choice("transfer","我在这台电脑用过 PrivateLink","在同一 Windows 账户下复制加密节点，原有配置会保留。",_legacy),12);
+        AddRow(card, Choice("transfer","我用过汐屿或 PrivateLink","在同一 Windows 账户下复制加密节点，原有配置会保留。",_legacy),12);
         AddRow(card, Choice("server","我有自己的云服务器","用服务器登录信息检查环境，确认后再安装或取回节点。",_serverSetup),16);
         ConfigureLabel(_welcomeHint,"还没有节点？请先向服务提供者获取链接，或准备一台自己的 VPS。",9,TextMuted);
         AddRow(card,_welcomeHint,4);
@@ -82,8 +82,9 @@ internal sealed partial class MainForm
         var here = Path.GetFullPath(folder);
         var parent = Path.GetFullPath(Path.Combine(here,".."));
         var roots = new[]{parent, Path.GetFullPath(Path.Combine(parent,".."))};
-        return roots.SelectMany(root => new[]{"PrivateLink-Next-2.4","PrivateLink-Next-2.3","PrivateLink-Next-2.2","PrivateLink-Next","PrivateLink-Source-Share"}
+        return roots.SelectMany(root => new[]{"TideIsle-2.5","PrivateLink-Next-2.4","PrivateLink-Next-2.3","PrivateLink-Next-2.2","PrivateLink-Next","PrivateLink-Source-Share"}
             .Select(name => Path.Combine(root,name,"app","data","profiles.dpapi")))
+            .Append(Path.Combine(parent,"TideIsle","data","profiles.dpapi"))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Where(path => !path.Equals(Path.Combine(here,"data","profiles.dpapi"), StringComparison.OrdinalIgnoreCase) && File.Exists(path))
             .ToArray();
@@ -105,9 +106,11 @@ internal sealed partial class MainForm
             foreach (var path in found)
             {
                 var button = new Button();
-                var sourceFolder = new FileInfo(path).Directory?.Parent?.Parent?.Name;
+                var baseDir = new FileInfo(path).Directory?.Parent;
+                var sourceFolder = baseDir?.Name=="TideIsle" ? "TideIsle-2.5" : baseDir?.Parent?.Name;
                 ConfigureButton(button,sourceFolder switch
                 {
+                    "TideIsle-2.5" => "汐屿 TideIsle 2.5",
                     "PrivateLink-Next-2.4" => "PrivateLink Next 2.4", "PrivateLink-Next-2.3" => "PrivateLink Next 2.3", "PrivateLink-Next-2.2" => "PrivateLink Next 2.2",
                     "PrivateLink-Next" => "PrivateLink Next 2.1",
                     _ => "PrivateLink 原版"
@@ -172,7 +175,7 @@ internal sealed partial class MainForm
         _profileHint.Text = running || pending ? "更换节点或模式前，请先断开。" :
             _profile == null ? "请选择节点" : $"已选择 {_profile.ProtocolDisplayName}   ·   " +
             (_profiles.SelectedIndex == 0 ? "默认节点" : "可在节点管理中设为默认");
-        if (_tray != null) _tray.Text = "汐屿 TideIsle 2.5  ·  " + (pending ? "连接中" : running ? _failedChecks > 0 ? "等待复查" : "已连接" : "未连接");
+        if (_tray != null) _tray.Text = "汐屿 TideIsle 1.0  ·  " + (pending ? "连接中" : running ? _failedChecks > 0 ? "等待复查" : "已连接" : "未连接");
         _welcome.Visible = empty;
         _connectionCard.Visible = !empty;
         _nodeCard.Visible = !empty && (!running || pending);

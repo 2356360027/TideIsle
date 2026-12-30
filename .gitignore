@@ -26,3 +26,19 @@ SHA256SUMS.txt
 
 *.msi
 *.cab
+
+# Keep local diagnostics and private exports out of source
+*.pdb
+*.pfx
+*.p12
+*.ppk
+*.dmp
+*.har
+*.pcap*
+*.ovpn
+*.kdbx
+*summary-*.txt
+profiles*.json
+*.local.json
+*.db*
+

@@ -50,7 +50,7 @@ if (Test-Path -LiteralPath $dataDir) {
 if ($LASTEXITCODE -ne 0) { throw 'dotnet build 失败。' }
 
 $single = Join-Path $projectRoot 'bin\next-publish'
-& dotnet publish (Join-Path $projectRoot 'VpsVpnApp.csproj') -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o $single
+& dotnet publish (Join-Path $projectRoot 'VpsVpnApp.csproj') -c Release -r win-x64 --self-contained true -p:DebugType=None -p:DebugSymbols=false -p:EnableSourceLink=false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o $single
 if ($LASTEXITCODE -ne 0) { throw 'Single-file publish failed.' }
 
 Assert-ClientStopped
@@ -87,7 +87,7 @@ foreach ($path in $preserved.Keys) {
 
 if ($CreateDesktopShortcut) {
     $desktop = [Environment]::GetFolderPath('Desktop')
-    $lnkPath = Join-Path $desktop 'TideIsle.lnk'
+    $lnkPath = Join-Path $desktop 'TideIsle 1.0.lnk'
     $shell = New-Object -ComObject WScript.Shell
     $shortcut = $shell.CreateShortcut($lnkPath)
     $shortcut.TargetPath = Join-Path $targetDir 'TideIsle.exe'
@@ -99,4 +99,5 @@ if ($CreateDesktopShortcut) {
 }
 
 Write-Output "PASS TideIsle built and installed to: $targetDir"
+
 

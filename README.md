@@ -2,27 +2,37 @@
 
 # 汐屿 TideIsle
 
-**2.5.0 · Windows 10 / 11 x64 · 自建服务器网络客户端**
+**1.0.0 · Windows 10 / 11 x64 · 自建服务器网络客户端**
 
 汐屿把导入节点、配置自有 VPS、检查环境、连接和排查故障放在一个桌面应用里。它适合已有可信节点、或愿意自己管理服务器的人。应用不附送节点、账号或流量。原项目名为 PrivateLink Next，旧版与新版各自存放数据。
 
-[下载 2.5.0](https://github.com/2356360027/PrivateLink-Next/releases/tag/v2.5.0) · [快速开始](快速开始.txt) · [操作手册](新版使用说明.md) · [版本记录](CHANGELOG.md) · [验证范围](稳定性验证.md)
+[下载 1.0.0](https://github.com/2356360027/PrivateLink-Next/releases/tag/v1.0.0) · [图文安装教程](INSTALL.md) · [快速开始](快速开始.txt) · [操作手册](新版使用说明.md) · [版本记录](CHANGELOG.md) · [验证范围](稳定性验证.md)
 
 ![汐屿连接中心，显示模拟节点和示例流量](preview.png)
+
+## 安装前，确认这三点
+
+| 条件 | 需要准备什么 |
+| --- | --- |
+| 电脑 | Windows 10 / 11、x64 处理器、64 位系统和可写文件夹。没有手机版或 macOS 安装包 |
+| 接入方式 | 可信节点链接、兼容的配置文件、同一 Windows 账户下的旧节点档案或你管理的 VPS，任选其一。仅下载程序无法直接上网 |
+| 网络与权限 | 能访问节点和出口验证服务。整机 TUN 模式要求管理员权限，系统代理模式只覆盖遵循代理设置的应用 |
+
+**版本说明**　v1.0.0 是汐屿独立编号的首个正式发行版。v2.4.0 和 v2.5.0 属于此前沿用的版本线，旧附件已撤下。1.0 在单独的目录安装，请勿覆盖旧版。仓库保持私有，下载前请登录有权限的 GitHub 账户。
 
 ## 选哪个文件
 
 | 文件 | 适合谁 | 使用方式 |
 | --- | --- | --- |
-| [TideIsle-2.5.0-win-x64.msi](https://github.com/2356360027/PrivateLink-Next/releases/download/v2.5.0/TideIsle-2.5.0-win-x64.msi) | 希望从开始菜单打开的用户 | 双击安装到当前用户目录，在开始菜单搜索 TideIsle |
-| [TideIsle-2.5.0-win-x64.zip](https://github.com/2356360027/PrivateLink-Next/releases/download/v2.5.0/TideIsle-2.5.0-win-x64.zip) | 想保留旧版本、独立试用的人 | 完整解压到新建的可写目录，双击 TideIsle.exe |
-| [SHA256SUMS.txt](https://github.com/2356360027/PrivateLink-Next/releases/download/v2.5.0/SHA256SUMS.txt) | 所有下载者 | 核对 MSI、ZIP 或程序本体的 SHA-256 |
+| [TideIsle-1.0.0-win-x64.msi](https://github.com/2356360027/PrivateLink-Next/releases/download/v1.0.0/TideIsle-1.0.0-win-x64.msi) | 希望从开始菜单打开的用户 | 双击安装到当前用户目录，在开始菜单搜索 TideIsle 1.0 |
+| [TideIsle-1.0.0-win-x64.zip](https://github.com/2356360027/PrivateLink-Next/releases/download/v1.0.0/TideIsle-1.0.0-win-x64.zip) | 想保留旧版本、独立试用的人 | 完整解压到新建的可写目录，双击 TideIsle.exe |
+| [SHA256SUMS.txt](https://github.com/2356360027/PrivateLink-Next/releases/download/v1.0.0/SHA256SUMS.txt) | 所有下载者 | 核对 MSI、ZIP 或程序本体的 SHA-256 |
 | GitHub 的 Source code | 要阅读或修改项目的人 | 包含源码、测试、截图与界面导览，需自行构建 |
 
 发行版自带 .NET 运行环境、SSH.NET、sing-box 1.14.0 和 Wintun 0.14.1，无需安装开发工具。构建未进行代码签名。请从可信发布页下载并核对文件，若来源或校验结果有疑问请停止安装。可在下载目录运行以下命令查看校验值。
 
 ```powershell
-Get-FileHash .\TideIsle-2.5.0-win-x64.msi -Algorithm SHA256
+Get-FileHash .\TideIsle-1.0.0-win-x64.msi -Algorithm SHA256
 ```
 
 ## 第一次连接
@@ -36,9 +46,9 @@ Get-FileHash .\TideIsle-2.5.0-win-x64.msi -Algorithm SHA256
 
 ### 从 PrivateLink 升级或退回
 
-先断开并从托盘完全退出旧版。不要把新文件覆盖到原文件夹。使用同一 Windows 账户点击“导入旧节点”，核对来源后再复制。支持识别原版和 Next 2.1 至 2.4 的标准目录。若安装位置相距较远，请手选旧程序旁的 `data\profiles.dpapi`。程序不会替你清除旧档案。切回旧版时也请先退出汐屿。
+先断开并从托盘完全退出旧版。不要把新文件覆盖到原文件夹。使用同一 Windows 账户点击“导入旧节点”，核对来源后再复制。支持识别汐屿 2.5、PrivateLink 原版和 Next 2.1 至 2.4 的标准目录。若安装位置相距较远，请手选旧程序旁的 `data\profiles.dpapi`。程序不会替你清除旧档案。切回旧版时也请先退出汐屿。
 
-安装版位于 `%LOCALAPPDATA%\TideIsle`，在 Windows 设置的应用列表中卸载。卸载会移除安装器登记的文件和快捷方式，后续生成的 data 与 runtime 可能保留。便携版退出后可以自行归档整个目录。加密档案依赖原 Windows 账户，请保留可重新导入的可信资料。
+安装版位于 `%LOCALAPPDATA%\TideIsle-1`，在 Windows 设置的应用列表中卸载。卸载会移除安装器登记的文件和快捷方式，后续生成的 data 与 runtime 可能保留。便携版退出后可以自行归档整个目录。加密档案依赖原 Windows 账户，请保留可重新导入的可信资料。
 
 ## 如何读懂实时网络页
 
@@ -63,6 +73,8 @@ Get-FileHash .\TideIsle-2.5.0-win-x64.msi -Algorithm SHA256
 | 核心反复退出 | 有限次数自动重连后停止，检查运行组件和其他代理客户端。需要帮助时导出日志摘要 |
 
 “日志管理”支持级别、分类和关键词筛选。选中事件后暂停自动刷新。导出的摘要只保留时间、级别、分类和事件类型。原始日志和截图仍可能包含环境信息，分享前请检查。每份日志约 1 MiB，轮换保留两份。
+
+[隐私说明与反馈指南](PRIVACY.md) · [查看版本变更](CHANGELOG.md)
 
 ## 权限、边界和数据
 
@@ -96,3 +108,4 @@ dotnet run --project tests -c Release -- --loopback-monitor
 | notices/ | 发行组件来源和随附许可说明 |
 
 本版未进行真实 VPS 端到端、物理断网或长时间公网压力验证。历史模拟的具体范围见验证报告。
+

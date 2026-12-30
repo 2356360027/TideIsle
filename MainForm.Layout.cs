@@ -16,7 +16,7 @@ internal sealed partial class MainForm
         AutoScaleMode = AutoScaleMode.Dpi;
         Font = new Font("Microsoft YaHei UI", 9F);
         Icon = new Icon(SetupRuntime.Resource("icon"));
-        Text = "汐屿 TideIsle 2.5  ·  连接中心";
+        Text = "汐屿 TideIsle 1.0  ·  连接中心";
         BackColor = PageBackground;
         ClientSize = new Size(1120, 720);
         MinimumSize = new Size(720, 480);
@@ -167,7 +167,7 @@ internal sealed partial class MainForm
         wordmark.TextAlign=ContentAlignment.MiddleLeft;
         brand.Controls.Add(wordmark,1,0);
         AddRow(sidebar, brand, 8);
-        AddRow(sidebar, TextLabel("               T I D E I S L E   2.5",8,Accent,FontStyle.Bold),40);
+        AddRow(sidebar, TextLabel("               T I D E I S L E   1.0",8,Accent,FontStyle.Bold),40);
         var dim = Color.FromArgb(189,211,221);
         AddRow(_steps, TextLabel("连接步骤", 9, dim), 14);
         foreach (var label in new[]{ _stepOne, _stepTwo, _stepThree })

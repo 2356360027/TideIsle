@@ -42,7 +42,7 @@ internal sealed partial class MainForm
             _onClear=onClear;
             _preview=preview!=null;
             Icon = new Icon(SetupRuntime.Resource("icon"));
-            Text="汐屿 TideIsle 2.5   /   日志管理";
+            Text="汐屿 TideIsle 1.0   /   日志管理";
             AutoScaleMode=AutoScaleMode.Dpi;
             AutoScaleDimensions=new SizeF(96,96);
             Font=new Font("Microsoft YaHei UI",9.5f);
