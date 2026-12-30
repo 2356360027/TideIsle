@@ -1,6 +1,6 @@
 # 版本记录
 
-## [汐屿 TideIsle 1.0.0](https://github.com/2356360027/PrivateLink-Next/releases/tag/v1.0.0)
+## [汐屿 TideIsle 1.0.0](https://github.com/2356360027/TideIsle/releases/tag/v1.0.0)
 
 汐屿从此版本起采用独立编号。1.0.0 晚于以下历史版本发布。MSI 使用独立的安装目录、组件标识和快捷方式，不会就地覆盖 2.5。
 
@@ -19,7 +19,7 @@
 
 ## PrivateLink Next 2.4.0
 
-增加一键诊断与本机组件修复。出口待复查时停用旧地址，区分验证和附加延迟采样。补充七天虚拟采样和回环中断测试。[历史发行版](https://github.com/2356360027/PrivateLink-Next/releases/tag/v2.4.0)
+增加一键诊断与本机组件修复。出口待复查时停用旧地址，区分验证和附加延迟采样。补充七天虚拟采样和回环中断测试。[历史发行版](https://github.com/2356360027/TideIsle/releases/tag/v2.4.0)
 
 ## PrivateLink Next 2.3
 

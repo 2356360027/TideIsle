@@ -1,6 +1,6 @@
 # 汐屿 1.0.0 安装与首次连接
 
-[返回项目主页](README.md) · [下载正式版](https://github.com/2356360027/PrivateLink-Next/releases/tag/v1.0.0) · [常见问题](#遇到问题)
+[返回项目主页](README.md) · [下载正式版](https://github.com/2356360027/TideIsle/releases/tag/v1.0.0) · [常见问题](#遇到问题)
 
 ## 1　先确认能否使用
 
@@ -13,7 +13,7 @@
 
 ## 2　下载正确的文件
 
-使用有访问权限的 GitHub 账户进入 [v1.0.0](https://github.com/2356360027/PrivateLink-Next/releases/tag/v1.0.0)，展开 **Assets**。首次使用建议选 MSI。下载一种包，再下载 SHA256SUMS.txt。
+进入 [v1.0.0](https://github.com/2356360027/TideIsle/releases/tag/v1.0.0)，展开 **Assets**。首次使用建议选 MSI。下载一种包，再下载 SHA256SUMS.txt。
 
 | 看到的文件 | 应该怎么做 |
 | --- | --- |
@@ -22,7 +22,7 @@
 | SHA256SUMS.txt | 纯文本校验值，不能启动软件 |
 | Source code | 源码归档，普通用户无需下载 |
 
-本仓库为私有仓库。看到 404 时先确认登录账户和仓库访问权限。不要把个人登录口令或令牌发给别人。
+若下载链接失效，请从[最新发行页](https://github.com/2356360027/TideIsle/releases/latest)重新选择附件。不要把个人登录口令或令牌发给别人。
 
 **下载后核对文件。** 在下载目录的空白处右键打开终端，选择 PowerShell。按下载类型执行其中一行。
 

@@ -205,13 +205,13 @@ flowchart LR
 
 ## 下载安装
 
-前往 [GitHub Releases](https://github.com/2356360027/PrivateLink-Next/releases/latest) 下载最新版本。仓库目前为私有，请使用有访问权限的 GitHub 账户。
+前往 [GitHub Releases](https://github.com/2356360027/TideIsle/releases/latest) 下载最新版本。请在 Assets 中选择安装版或便携版。
 
 | 文件 | 类型 | 适用场景 |
 | --- | --- | --- |
-| [TideIsle-1.0.0-win-x64.msi](https://github.com/2356360027/PrivateLink-Next/releases/download/v1.0.0/TideIsle-1.0.0-win-x64.msi) | 安装版 | 推荐新手，安装后从开始菜单搜索 TideIsle 1.0 |
-| [TideIsle-1.0.0-win-x64.zip](https://github.com/2356360027/PrivateLink-Next/releases/download/v1.0.0/TideIsle-1.0.0-win-x64.zip) | 免安装便携版 | 完整解压至新的可写目录，双击 TideIsle.exe |
-| [SHA256SUMS.txt](https://github.com/2356360027/PrivateLink-Next/releases/download/v1.0.0/SHA256SUMS.txt) | 文件校验清单 | 核对下载文件的 SHA-256 |
+| [TideIsle-1.0.0-win-x64.msi](https://github.com/2356360027/TideIsle/releases/download/v1.0.0/TideIsle-1.0.0-win-x64.msi) | 安装版 | 推荐新手，安装后从开始菜单搜索 TideIsle 1.0 |
+| [TideIsle-1.0.0-win-x64.zip](https://github.com/2356360027/TideIsle/releases/download/v1.0.0/TideIsle-1.0.0-win-x64.zip) | 免安装便携版 | 完整解压至新的可写目录，双击 TideIsle.exe |
+| [SHA256SUMS.txt](https://github.com/2356360027/TideIsle/releases/download/v1.0.0/SHA256SUMS.txt) | 文件校验清单 | 核对下载文件的 SHA-256 |
 | Source code | 项目源代码 | 开发者自行构建 |
 
 本版尚未进行代码签名。请从可信发布页下载并核对校验值。安装版和便携版任选其一。
@@ -294,7 +294,7 @@ flowchart LR
 
 ## 版本更新
 
-### [v1.0.0 · 首个独立正式版本](https://github.com/2356360027/PrivateLink-Next/releases/tag/v1.0.0)
+### [v1.0.0 · 首个独立正式版本](https://github.com/2356360027/TideIsle/releases/tag/v1.0.0)
 
 - 汐屿品牌与海岛主题界面。
 - 自建服务器配置向导、多协议节点管理和智能分流。

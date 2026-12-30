@@ -4,7 +4,7 @@
 这是汐屿独立版本线的第一个正式版。旧版 2.5 是更名前后沿用的历史编号。1.0 独立安装，不会覆盖旧目录。
 需要 64 位 Windows 10 或 11（x64）、可用网络，以及可信的节点链接、兼容配置、旧节点档案或自有 VPS 中的一种。软件不附带免费线路。无需单独安装 .NET、SSH 或网络核心。
 从项目 Releases 下载 MSI 和 ZIP 中的一个。用 PowerShell 的 Get-FileHash 命令计算下载文件的 SHA-256，同发行页 SHA256SUMS.txt 中对应文件名的一行逐字比对。来源不明、校验不符或设备策略拦截时不要运行。
-图文教程 https://github.com/2356360027/PrivateLink-Next/blob/main/INSTALL.md
+图文教程 https://github.com/2356360027/TideIsle/blob/main/INSTALL.md
 
 第一次打开
 安装版请双击 MSI，完成后在开始菜单搜索 TideIsle 1.0。默认位置为 %LOCALAPPDATA%\TideIsle-1。便携版请将 ZIP 完整解压到新的可写文件夹，双击 TideIsle.exe。请不要在压缩包里直接运行。程序自带 .NET、SSH 和网络组件。首次验证或连接时会生成 runtime 和 data 文件夹。使用过程中请勿移动或公开这两个文件夹。首次启动不会自动更改 Edge 策略。启动防护 Edge 时会征求同意，该设置可能在退出后保留。

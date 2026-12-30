@@ -51,7 +51,7 @@ function Add-Row([string]$name,[string]$fields,[object[]]$values){
 }
 # The installer uses only ASCII identifiers and filenames for the database. Keep the localized guide inside the CAB.
 New-Table Property 'Property CHAR(72) NOT NULL,Value CHAR(0) NOT NULL LOCALIZABLE' Property
-$props=@{ProductName='TideIsle 1.0';ProductCode=(New-Code "product.$version");UpgradeCode=(New-Code 'upgrade');ProductVersion=$version;Manufacturer='TideIsle';ProductLanguage='1033';ARPNOMODIFY='1';ARPCONTACT='TideIsle';ARPURLINFOABOUT='https://github.com/2356360027/PrivateLink-Next';INSTALLLEVEL='1';ARPPRODUCTICON='Tide.ico'}
+$props=@{ProductName='TideIsle 1.0';ProductCode=(New-Code "product.$version");UpgradeCode=(New-Code 'upgrade');ProductVersion=$version;Manufacturer='TideIsle';ProductLanguage='1033';ARPNOMODIFY='1';ARPCONTACT='TideIsle';ARPURLINFOABOUT='https://github.com/2356360027/TideIsle';INSTALLLEVEL='1';ARPPRODUCTICON='Tide.ico'}
 foreach($key in $props.Keys){Add-Row Property 'Property,Value' @($key,$props[$key])}
 New-Table Directory 'Directory CHAR(72) NOT NULL,Directory_Parent CHAR(72),DefaultDir CHAR(255) NOT NULL LOCALIZABLE' Directory
 Add-Row Directory 'Directory,DefaultDir' @('TARGETDIR','SourceDir')
