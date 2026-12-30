@@ -192,11 +192,22 @@ internal static class LayoutTests
                 return 0;
             }
             if (args.Contains("--walk")) { FirstRunChecks.Run(); return 0; }
+            if(args.Contains("--insights")){InsightChecks.Run(true);return 0;}
             if (args.Contains("--snapshot"))
             {
                 using var fresh = new MainForm(false);
                 fresh.Show();
                 Application.DoEvents();
+                using(var server=new MainForm.ServerView(null)){
+                    server.Show();for(int n=0;n<36;n++)server.Example(n);Application.DoEvents();
+                    VerifyBounds(server); VerifyLabels(server);
+                    using var pic=new Bitmap(server.Width,server.Height);server.DrawToBitmap(pic,new Rectangle(Point.Empty,server.Size));pic.Save("server.png");
+                }
+                using(var ip=new MainForm.QualityView(fresh)){
+                    ip.Show();ip.Display([new("ipify","203.0.113.42",148),new("Amazon","203.0.113.42",203),new("IPWho.is","203.0.113.42",321,"示例地区  ·  AS64500  Example")],"203.0.113.42");
+                    Application.DoEvents();VerifyBounds(ip);VerifyLabels(ip);
+                    using var pic=new Bitmap(ip.Width,ip.Height);ip.DrawToBitmap(pic,new Rectangle(Point.Empty,ip.Size));pic.Save("quality.png");
+                }
                 using(var doctor=new MainForm.Doctor())
                 {
                     doctor.Report(["有 1 个组件尚未安装或校验不符。点击下方按钮，从应用内恢复。","检测到活动网卡，网卡状态不能证明公网可用。","已选择节点。","当前未连接，未验证公网出口。连接后可再次诊断。"],true);
@@ -347,6 +358,7 @@ internal static class LayoutTests
             }
             VerifyConnectionControls();
             FirstRunChecks.Run();
+            InsightChecks.Run();
             MonitorChecks.Offline();
             foreach (var scale in new[] { 1F, 1.25F, 1.5F, 2F })
             foreach (var local in new[] { true, false })
@@ -486,7 +498,7 @@ internal static class LayoutTests
     {
         using var view = new MainForm(initializeRuntime: false);
         Assert(!Field<Button>(view, "_connect").Enabled, "Connect must be disabled without a profile");
-        Assert(Field<Label>(view, "_title").Text.Contains("第一个节点"), "First run has no guidance");
+        Assert(Field<Label>(view, "_title").Text.Contains("选择接入方式") && Field<Label>(view,"_guide").Text.Contains("已有节点无需登录"), "First run has no guidance");
         SetField(view, "_catalogBlocked", true);
         Invoke(view, "UpdateConnectionControls", false);
         Assert(!Field<Button>(view, "_legacy").Enabled && !Field<Button>(view, "_paste").Enabled && !Field<Button>(view, "_choose").Enabled, "Unreadable catalog can be overwritten");

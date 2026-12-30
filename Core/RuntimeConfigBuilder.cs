@@ -52,7 +52,7 @@ public static class RuntimeConfigBuilder
     public static JsonObject Build(JsonObject template, NodeProfile? profile, ConnectionMode mode, string cachePath, bool enableIpv6) =>
         Build(template, profile, mode, cachePath, enableIpv6, blockIpv6Leak: false);
 
-    public static JsonObject Build(JsonObject template, NodeProfile? profile, ConnectionMode mode, string cachePath, bool enableIpv6, bool blockIpv6Leak)
+    public static JsonObject Build(JsonObject template, NodeProfile? profile, ConnectionMode mode, string cachePath, bool enableIpv6, bool blockIpv6Leak, bool smartRouting = true)
     {
         var root = template.DeepClone().AsObject();
         QuicPoolConfig.Collapse(root);
@@ -105,7 +105,7 @@ public static class RuntimeConfigBuilder
                 rules[i]?["port"] is JsonValue port && port.TryGetValue<int>(out var value) && value == 53)
                 rules.RemoveAt(i);
         rules.Insert(0, new JsonObject { ["port"] = 53, ["action"] = "hijack-dns" });
-        NetworkTuning.Apply(root, cachePath, enableIpv6);
+        NetworkTuning.Apply(root, cachePath, enableIpv6, smartRouting);
         return root;
     }
 }

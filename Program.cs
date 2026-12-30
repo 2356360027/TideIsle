@@ -110,6 +110,9 @@ internal sealed partial class MainForm : Form
     private readonly Button _disconnect = new();
     private readonly Button _copyIp = new();
     private readonly Button _openLog = new();
+    private readonly CheckBox _smartRouting = new();
+    private static string RoutingFile => Path.Combine(AppPaths.Data,"route-mode.txt");
+    private string RoutingSummary => _smartRouting.Checked ? "国内直连 · 海外走 VPN" : "公网走 VPN · 局域网直连";
     private readonly ComboBox _mode = new();
     private readonly ComboBox _profiles = new();
     private readonly Button _importProfile = new();
@@ -594,7 +597,7 @@ internal sealed partial class MainForm : Form
                     if (reconnectAttempt > 0) Log($"第 {reconnectAttempt} 次自动重连成功。");
                     var exitSummary = _verifiedIpv6Exit is null ? ip : $"{ip} / {_verifiedIpv6Exit}";
                     var stackLabel = dualStack ? "IPv4/IPv6 双栈" : blockIpv6Leak ? "仅 IPv4 · 已拦截 IPv6 旁路" : "仅 IPv4";
-                    Log($"已连接。出口 IP：{exitSummary}，模式：{(_mode.SelectedIndex == 0 ? "TUN 全局" : "系统代理")}（{stackLabel}），传输：{transport}，国内流量本地直连，海外 DNS 走加密隧道。");
+                    Log($"已连接。出口 IP：{exitSummary}，模式：{(_mode.SelectedIndex == 0 ? "TUN 全局" : "系统代理")}（{stackLabel}），传输：{transport}，{RoutingSummary}。");
                     _tunnelSamples.Clear();
                     _nodeSamples.Clear();
                     StartPoolSwitcher();
@@ -1396,6 +1399,7 @@ internal sealed partial class MainForm : Form
         _connect.Enabled = !busy && !active && !_establishing && _profile is not null;
         _disconnect.Enabled = !_closing && (_establishing || active);
         _mode.Enabled = !busy && !active;
+        _smartRouting.Enabled = _mode.Enabled && !_wantConnected && !_reconnecting;
         _profiles.Enabled = !busy && !active;
         _importProfile.Enabled = !busy && !active;
         _exportProfile.Enabled = !busy && !active && _profile is not null;
@@ -1418,7 +1422,7 @@ internal sealed partial class MainForm : Form
         using var identity = WindowsIdentity.GetCurrent();
         return new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
     }
-    private void UpdateModeHint() => _modeHint.Text = IsProxyMode() ? "系统代理 · 部分游戏和应用可能不走代理" : "TUN · 需管理员权限，国内直连，海外走节点";
+    private void UpdateModeHint() => _modeHint.Text = IsProxyMode() ? "系统代理 · 部分游戏和应用可能不走代理" : "TUN · 需要管理员权限，局域网直连";
     private int SelectedQuicSessionCount => _requestedQuicSessions;
     private string PrepareRuntimeConfig() => PrepareRuntimeConfigCore(enableIpv6: false, blockIpv6Leak: false);
 
@@ -1440,7 +1444,7 @@ internal sealed partial class MainForm : Form
                 Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)), enableIpv6);
             NetworkTuning.StripTemplateLocalState(template);
         }
-        var root = RuntimeConfigBuilder.Build(template, node, mode, cachePath, enableIpv6, blockIpv6Leak);
+        var root = RuntimeConfigBuilder.Build(template, node, mode, cachePath, enableIpv6, blockIpv6Leak, _smartRouting.Checked);
         var policy = NodePerformancePolicy.LoadFor(
             Path.Combine(AppPaths.Data, "node-performance.json"), node);
         if (policy is not null) NodePerformancePolicy.Apply(root, node, policy);

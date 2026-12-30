@@ -8,11 +8,11 @@
 
 Run a personal VPN on a server you rent and control.
 
-[Download Android 1.4.0 Beta 2](https://github.com/2356360027/TideIsle/raw/refs/heads/main/android/downloads/TideIsle-1.4.0-beta2-arm64.apk) · [Verify SHA-256](android/downloads/SHA256SUMS.txt) · [Windows 1.0.0](https://github.com/2356360027/TideIsle/releases/tag/v1.0.0)
+[Download Android 1.4.0 Beta 2](https://github.com/2356360027/TideIsle/raw/refs/heads/main/android/downloads/TideIsle-1.4.0-beta2-arm64.apk) · [Verify SHA-256](android/downloads/SHA256SUMS.txt) · [Windows 1.4.0 MSI](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.msi) · [Portable ZIP](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.zip)
 
 </div>
 
-[Requirements](#requirements) · [Android](#android) · [Routing](#routing) · [Windows](#windows) · [Troubleshooting](#troubleshooting) · [Privacy](#privacy)
+[Requirements](#requirements) · [Android](#android) · [Routing](#routing) · [Windows](#windows) · [Server setup](#server-setup) · [Troubleshooting](#troubleshooting) · [Privacy](#privacy)
 
 ## Requirements
 
@@ -46,9 +46,23 @@ On one Android phone, two mainland IP check sites and four overseas sites return
 
 ## Windows
 
-On Windows 10 or 11 x64, select the MSI installer or extract the entire portable ZIP from the [Windows release](https://github.com/2356360027/TideIsle/releases/tag/v1.0.0). Open TideIsle, import a profile or use the setup wizard for your own VPS. Review the server checks and proposed changes before deploying. System proxy mode covers applications that honor the proxy. TUN mode provides wider coverage.
+On Windows 10 or 11 x64, download the [MSI](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.msi) or [portable ZIP](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.zip). These builds are unsigned. Compare the SHA-256 with the [checksum list](windows/downloads/SHA256SUMS.txt) before installing or extracting into a fresh folder. Exit any other VPN client before connecting. Open TideIsle, import a profile or use the setup wizard for your own VPS. Review the server checks and proposed changes before deploying. System proxy mode covers applications that honor the proxy. TUN mode provides wider coverage.
 
 ![Windows setup wizard](welcome.png)
+
+## Server setup
+
+Already have a working node? Import it directly. The Windows dashboard also offers a demo and read-only SSH monitoring.
+
+1. Use an empty Ubuntu or Debian VPS with systemd, a public IPv4 address, x64 or ARM64, and access to package repositories and GitHub. For Docker, allow UDP 24443 in the host and cloud firewall.
+2. Open **配置我的服务器**. Enter the IP, SSH port, login and password or private key. Use root or an account with passwordless sudo.
+3. Select **Docker 容器部署** and click **检查服务器**. Verify the SSH fingerprint independently through your provider. Stop if it differs or if you find existing services.
+4. Review and confirm installation. The wizard installs dependencies, enables Docker and creates a Hysteria2 container. Docker may change firewall rules. After checking the node and exit, TideIsle saves the profile and attempts to connect automatically.
+5. If setup fails, check the server before retrying. Partial changes may remain. This flow has passed offline checks only. A live deployment on a fresh VPS is still unverified.
+
+Leave Docker unchecked for the system service option. Follow the ports listed by its preflight. [Illustrated walkthrough in Chinese](windows/SERVER.md)
+
+![Server configuration](setup.png)
 
 ## Troubleshooting
 

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="tide.png"><title>汐屿 TideIsle 1.0.0 · 离线导览</title>
+<link rel="icon" href="tide.png"><title>汐屿 TideIsle 1.4.0 · 离线导览</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#162c44;font:16px/1.55 "Microsoft YaHei UI",sans-serif}
 main{max-width:1160px;margin:auto;padding:18px 24px}header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -13,7 +13,7 @@ footer{margin-top:16px}p{flex:1;margin:0;min-width:240px}a{color:#10656c}
 section{background:#162c44;color:#fff;padding:16px 20px;border-radius:14px;margin:14px 0}section header{font-size:14px;color:#e8f5f8}section button{font-size:14px;color:white;background:#285983;border:0}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:10px}article div{border-radius:9px;background:#234963;padding:10px 14px;font-size:14px}b{float:right}svg{width:100%;height:58px;display:block;margin-top:8px}
 </style>
 <main>
-<header><strong>汐屿 TideIsle 1.0.0</strong><small>离线截图导览 · 模拟节点 · 不会连接服务器</small></header>
+<header><strong>汐屿 TideIsle 1.4.0</strong><small>离线截图导览 · 模拟节点 · 不会连接服务器</small></header>
 <section><header>最近 60 秒 · 模拟数据，不读取当前网络<button id="pause">暂停演示</button></header><article></article></section>
 <nav aria-label="选择页面"></nav>
 <figure><a target="_blank" title="查看原始大小"><img alt=""></a></figure>
@@ -26,6 +26,7 @@ const pages=[
 ["自建服务器","setup","这是另一条可选路径。如果已有可用节点，可以跳过。SSH 端口单独填写，确认主机指纹后再继续。"],
 ["准备连接","ready","选择节点和模式。整台电脑模式需要管理员权限，重新打开后请再次确认节点。"],
 ["连接成功","preview","验证通过后可以复制出口 IP、立即检查或断开。图中的延迟和 IP 均为示例。"],
+["服务器看板","server","模拟资源与网卡流量。已有节点无需重新部署，远程查看时请先核对主机指纹。"],["IP 质量","quality","示例结果。仅检测代理出口和查询响应，不能保证 IP 信誉或所有应用均走代理。"],
 ["一键诊断","doctor","示例中有一个组件需要恢复。断开后点击一键修复，程序会重新校验文件。"],["日志管理","journal","按级别、分类或关键词缩小范围。选中事件会暂停自动刷新，导出只包含筛选后的摘要。"],
 ["紧凑窗口","compact","小窗口下自动隐藏侧栏。放大窗口可以查看更多信息。"],
 ["连接失败","retry","先看标题下方的原因和建议。切换节点或运行模式后可以重新连接。"]
@@ -51,5 +52,3 @@ function render(){
 }
 pause.onclick=()=>{paused=!paused;render()};render();setInterval(()=>{if(!paused&&!document.hidden){t++;render()}},1000);
 </script></html>
-
-

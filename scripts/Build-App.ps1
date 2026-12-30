@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
 Builds PrivateLink in Release mode and copies the app + runtime into an installation folder.
 .DESCRIPTION
@@ -87,7 +87,7 @@ foreach ($path in $preserved.Keys) {
 
 if ($CreateDesktopShortcut) {
     $desktop = [Environment]::GetFolderPath('Desktop')
-    $lnkPath = Join-Path $desktop 'TideIsle 1.0.lnk'
+    $lnkPath = Join-Path $desktop 'TideIsle 1.4.lnk'
     $shell = New-Object -ComObject WScript.Shell
     $shortcut = $shell.CreateShortcut($lnkPath)
     $shortcut.TargetPath = Join-Path $targetDir 'TideIsle.exe'
@@ -99,5 +99,3 @@ if ($CreateDesktopShortcut) {
 }
 
 Write-Output "PASS TideIsle built and installed to: $targetDir"
-
-

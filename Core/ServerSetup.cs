@@ -133,12 +133,35 @@ internal sealed class ServerSetup(Func<string, CancellationToken, Task<(bool Ok,
         return (nodes, note);
     }
 
+    internal async Task<(List<NodeProfile> Nodes,string Note)> Docker(string ip, Func<string,bool> confirm,
+        Action<string> status,Action<bool> writing,CancellationToken token)
+    {
+        if(!ValidAddress(ip))throw new SetupIssue("请输入服务器公网 IPv4。");
+        status("检查 Docker、已有服务和 UDP 24443…");
+        string flag=(await Read(Bash("docker","check"),"只支持空白 Ubuntu / Debian 或已由汐屿部署的容器。检查 sudo、ss、已有服务及 UDP 24443。",token)).Trim();
+        if(flag=="fresh"){
+            if(!confirm("仅适用于新服务器。将在 "+ip+" 安装 Docker 和依赖，启用 Docker 服务，下载并校验 sing-box 1.14.0，创建 tideisle-hy2 容器和证书。Docker 可能更改防火墙规则。请先在云防火墙允许 UDP 24443。\n\n出口验证通过后会保存并自动连接，可能切换电脑网络。继续吗？"))throw new OperationCanceledException();
+            token.ThrowIfCancellationRequested();
+            status("正在安装 Docker 与容器，请勿关闭…");writing(true);
+            try{await Read(Bash("docker","deploy"),"容器部署中断。请检查软件源、Docker 和 GitHub 访问。已安装的组件会保留，请勿重复部署。",CancellationToken.None);}
+            finally{writing(false);}
+        }else if(flag!="existing")throw new SetupIssue("无法识别服务器状态。");
+        else if(!confirm("已发现汐屿容器。只读取节点，验证通过后自动连接吗？"))throw new OperationCanceledException();
+        token.ThrowIfCancellationRequested();
+        var lines=(await Read(Bash("docker","read"),"无法读取容器档案。请检查容器状态和文件权限。",token)).Trim().Split('\n');
+        if(lines.Length!=2||!System.Text.RegularExpressions.Regex.IsMatch(lines[0],"^[a-f0-9]{64}$"))
+            throw new SetupIssue("容器返回的节点信息不完整。");
+        var node=new NodeProfile("我的 Docker 节点",ip,24443,"","tide.internal","","",Protocol:"hysteria2",Password:lines[0],CertificatePin:lines[1]);
+        node.Validate();return ([node],"Docker · UDP 24443。");
+    }
+
     internal static async Task<(List<NodeProfile> Nodes, string Note)> Connect(string ip, int port,
-        string password, string? keyFile, Func<string, bool> confirm, Action<string> status, Action<bool> writing, CancellationToken token)
+        string password, string? keyFile, Func<string, bool> confirm, Action<string> status, Action<bool> writing, CancellationToken token,
+        string user="root",bool docker=false)
     {
         if (!ValidAddress(ip) || port is < 1 or > 65535) throw new SetupIssue("请核对 IPv4 地址和 SSH 端口。");
         using var key = keyFile == null ? null : new PrivateKeyFile(keyFile, password.Length == 0 ? null : password);
-        using var ssh = key == null ? new SshClient(ip, port, "root", password) : new SshClient(ip, port, "root", key);
+        using var ssh = key == null ? new SshClient(ip, port, user, password) : new SshClient(ip, port, user, key);
         ssh.ConnectionInfo.Timeout = TimeSpan.FromSeconds(65);
         ssh.KeepAliveInterval = TimeSpan.FromSeconds(20);
         string? approved = null;
@@ -153,11 +176,13 @@ internal sealed class ServerSetup(Func<string, CancellationToken, Task<(bool Ok,
         await ssh.ConnectAsync(token).ConfigureAwait(false);
         var setup = new ServerSetup(async (command, ct) =>
         {
+            if(user!="root") command="sudo -n -- bash -c '" + command.Replace("'", "'\\''") + "'";
             using var cmd = ssh.CreateCommand(command);
             cmd.CommandTimeout = TimeSpan.FromMinutes(12);
             await cmd.ExecuteAsync(ct).ConfigureAwait(false);
             return (cmd.ExitStatus == 0, cmd.ExitStatus == 0 ? cmd.Result : "");
         });
+        if(docker)return await setup.Docker(ip,confirm,status,writing,token).ConfigureAwait(false);
         return await setup.Prepare(ip, confirm, status, writing, token).ConfigureAwait(false);
     }
 }

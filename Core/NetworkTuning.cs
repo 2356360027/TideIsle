@@ -95,7 +95,7 @@ public static class NetworkTuning
     // These settings affect real traffic, not the displayed latency result.
     public static void Apply(JsonObject root, string cachePath) => Apply(root, cachePath, enableIpv6: null);
 
-    public static void Apply(JsonObject root, string cachePath, bool? enableIpv6)
+    public static void Apply(JsonObject root, string cachePath, bool? enableIpv6, bool smartRouting = true)
     {
         CollapseMuxPools(root);
         var vless = root["outbounds"]?.AsArray().FirstOrDefault(x => x?["type"]?.GetValue<string>() == "vless")?.AsObject();
@@ -150,7 +150,8 @@ public static class NetworkTuning
         ApplyIpVersionPolicy(root, dns, dualStack);
         ApplyLocalhostDns(dns, dualStack);
         ApplyPrivateDirectRouting(root);
-        ApplyChinaRouting(root, dns, dualStack);
+        if (smartRouting) ApplyChinaRouting(root, dns, dualStack);
+        else RemoveChinaRouting(root, dns);
         // TUIC uses native UDP relay; do not inherit the legacy browser QUIC block
         // intended for the older transports when migrating a TUN template to TUIC.
         ApplyQuicFallback(root, tun && (string?)primary?["type"] != "tuic");

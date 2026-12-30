@@ -10,7 +10,9 @@
 
 简单部署 · 独立节点 · 自主管理 · 稳定连接
 
-**Windows 10 / 11 x64 · v1.0.0　|　Android 10+ ARM64 · v1.4.0 Beta 2**
+**Windows 10 / 11 x64 · v1.4.0　|　Android 10+ ARM64 · v1.4.0 Beta 2**
+
+[Windows 安装版](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.msi) · [便携版](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.zip) · [服务器配置教程](windows/SERVER.md)
 
 [下载 Android APK](https://github.com/2356360027/TideIsle/raw/refs/heads/main/android/downloads/TideIsle-1.4.0-beta2-arm64.apk) · [手机安装与源码](android/README.md) · [分流实测](android/ROUTING.md)
 
@@ -43,6 +45,7 @@
 - [使用条件](#使用条件)
 - [服务器选择建议](#服务器选择建议)
 - [下载安装](#下载安装)
+- [新服务器一键配置](windows/SERVER.md)
 - [快速开始](#快速开始)
 - [隐私与安全](#隐私与安全)
 - [常见问题](#常见问题)
@@ -105,7 +108,10 @@
 | 服务器配置向导 | 通过图形界面配置自己管理的 VPS |
 | SSH 远程连接 | 支持密码或私钥登录，部署前核对主机指纹 |
 | 环境预检 | 检查操作系统、依赖和端口占用 |
-| 自动化部署 | 用户确认后安装并配置所需服务 |
+| 自动化部署 | [Docker 向导](windows/SERVER.md)或系统服务，检查通过后由用户确认部署 |
+| 服务器看板 | 查看 CPU、内存、磁盘和网络速率，支持示例体验 |
+| IP 质量检测 | 比对两个出口检测服务，可选查询地区、ASN 和运营商 |
+| 连接安卓手机 | 导出加密节点文件，导入码单独传递 |
 | 节点获取 | 获取并验证服务器节点 |
 | 节点管理 | 添加、导入、重命名及删除节点 |
 
@@ -176,7 +182,7 @@ flowchart LR
 | 操作系统 | Ubuntu / Debian，支持 systemd |
 | CPU 架构 | x86_64 / ARM64 |
 | 公网地址 | 可访问的公网 IPv4 |
-| 登录权限 | SSH root 管理权限 |
+| 登录权限 | SSH root 或已有免密 sudo 权限 |
 | 身份验证 | SSH 密码或私钥，以及可信来源的主机指纹 |
 | 网络端口 | 可以配置防火墙和云厂商安全组 |
 
@@ -217,13 +223,13 @@ flowchart LR
 
 ### Windows 电脑
 
-前往 [GitHub Releases](https://github.com/2356360027/TideIsle/releases/latest) 下载最新版本。请在 Assets 中选择安装版或便携版。
+选择下方一个 Windows 1.4.0 安装包。详见[安装指南](INSTALL.md)和[服务器部署步骤](windows/SERVER.md)。
 
 | 文件 | 类型 | 适用场景 |
 | --- | --- | --- |
-| [TideIsle-1.0.0-win-x64.msi](https://github.com/2356360027/TideIsle/releases/download/v1.0.0/TideIsle-1.0.0-win-x64.msi) | 安装版 | 推荐新手，安装后从开始菜单搜索 TideIsle 1.0 |
-| [TideIsle-1.0.0-win-x64.zip](https://github.com/2356360027/TideIsle/releases/download/v1.0.0/TideIsle-1.0.0-win-x64.zip) | 免安装便携版 | 完整解压至新的可写目录，双击 TideIsle.exe |
-| [SHA256SUMS.txt](https://github.com/2356360027/TideIsle/releases/download/v1.0.0/SHA256SUMS.txt) | 文件校验清单 | 核对下载文件的 SHA-256 |
+| [TideIsle-1.4.0-win-x64.msi](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.msi) | 安装版 | 推荐新手，安装后从开始菜单搜索 TideIsle 1.4 |
+| [TideIsle-1.4.0-win-x64.zip](https://github.com/2356360027/TideIsle/raw/refs/heads/main/windows/downloads/TideIsle-1.4.0-win-x64.zip) | 免安装便携版 | 完整解压至新的可写目录，双击 TideIsle.exe |
+| [SHA256SUMS.txt](windows/downloads/SHA256SUMS.txt) | 文件校验清单 | 核对下载文件的 SHA-256 |
 | Source code | 项目源代码 | 开发者自行构建 |
 
 本版尚未进行代码签名。请从可信发布页下载并核对校验值。安装版和便携版任选其一。
@@ -234,7 +240,9 @@ flowchart LR
 
 ### 方式一　从零搭建自己的 VPN
 
-适用于刚购买云服务器的用户。
+新租的空白 VPS 可使用 [Docker 自动配置](windows/SERVER.md)。选中 Docker 后先放行 UDP 24443，检查并确认安装，验证成功后会自动连接。此路径已做离线测试，尚未在新 VPS 上完成实部署验证。已有可用节点请直接导入。
+
+以下是系统服务模式的步骤。
 
 1. 下载并安装汐屿。
 2. 打开软件，点击「配置服务器」。
@@ -305,6 +313,10 @@ Windows 10 / 11 x64 提供正式版。Android 10 及以上 ARM64 手机可安装
 优先使用首页的「一键诊断」，根据检查结果处理。需要进一步排查时，可在「日志管理」中导出筛选摘要。
 
 ## 版本更新
+
+### Windows 1.4.0 · Android 1.4.0 Beta 2
+
+[新版功能](新版功能.md) · [智能分流](智能分流.md) · [手机实测](android/ROUTING.md)
 
 ### [v1.0.0 · 首个独立正式版本](https://github.com/2356360027/TideIsle/releases/tag/v1.0.0)
 

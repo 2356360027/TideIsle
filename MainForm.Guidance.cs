@@ -26,10 +26,10 @@ internal sealed partial class MainForm
         ConfigureButton(_choose,"选择文件");
         ConfigureButton(_legacy,"导入旧节点");
         ConfigureButton(_serverSetup,"配置服务器");
-        AddRow(card, Choice("link","我有节点链接或配置文件","已有服务时选这里。支持 VLESS、Hysteria2、TUIC 和 sing-box。",_paste,_choose),12);
-        AddRow(card, Choice("transfer","我用过汐屿或 PrivateLink","在同一 Windows 账户下复制加密节点，原有配置会保留。",_legacy),12);
-        AddRow(card, Choice("server","我有自己的云服务器","用服务器登录信息检查环境，确认后再安装或取回节点。",_serverSetup),16);
-        ConfigureLabel(_welcomeHint,"还没有节点？请先向服务提供者获取链接，或准备一台自己的 VPS。",9,TextMuted);
+        AddRow(card, Choice("link","已有节点 · 直接导入","已有服务时选这里。支持 VLESS、Hysteria2、TUIC 和 sing-box。",_paste,_choose),12);
+        AddRow(card, Choice("transfer","换了版本 · 迁移旧节点","在同一 Windows 账户下复制加密节点，原有配置会保留。",_legacy),12);
+        AddRow(card, Choice("server","只有 VPS · 配置服务器","用服务器登录信息检查环境，确认后再安装或取回节点。",_serverSetup),16);
+        ConfigureLabel(_welcomeHint,"没有节点或 VPS？可以先点「服务器看板 → 体验示例」，无需填写密码。",9,TextMuted);
         AddRow(card,_welcomeHint,4);
         return card;
     }
@@ -52,7 +52,7 @@ internal sealed partial class MainForm
         };
         _help.Click += (_, _) => MessageBox.Show(this,
             "1. 添加节点\n用过旧版，请先从托盘退出旧版，再点“导入旧节点”。有 VPS 可点“配置服务器”，也可以粘贴节点链接或选择配置文件。\n\n" +
-            "2. 连接\n选好节点，保留“整台电脑”，点击“一键连接”。看到“已连接”后即可使用。国内和局域网流量默认直连。\n\n" +
+            "2. 连接\n选好节点，保留“整台电脑”，点击“一键连接”。看到“已连接”后即可使用。局域网始终直连。智能分流开启时，国内网站也直连。断开后可切换。\n\n" +
             "3. 使用中\n连接期间关闭窗口会收进托盘，未连接时关闭即退出。双击托盘图标返回。需要切换节点或模式时，请先断开。\n\n" +
             "4. 遇到问题\n点击“一键诊断”查看建议，组件异常时先断开再点“一键修复”。需要帮助时请在日志管理中导出筛选摘要。", "汐屿 TideIsle 使用帮助");
         _quit.Click += (_, _) => RequestExit();
@@ -82,8 +82,11 @@ internal sealed partial class MainForm
         var here = Path.GetFullPath(folder);
         var parent = Path.GetFullPath(Path.Combine(here,".."));
         var roots = new[]{parent, Path.GetFullPath(Path.Combine(parent,".."))};
-        return roots.SelectMany(root => new[]{"TideIsle-2.5","PrivateLink-Next-2.4","PrivateLink-Next-2.3","PrivateLink-Next-2.2","PrivateLink-Next","PrivateLink-Source-Share"}
+        return roots.SelectMany(root => new[]{"TideIsle-1.2.0","TideIsle-1.1.0","TideIsle-1.0.0","TideIsle-2.5","PrivateLink-Next-2.4","PrivateLink-Next-2.3","PrivateLink-Next-2.2","PrivateLink-Next","PrivateLink-Source-Share"}
             .Select(name => Path.Combine(root,name,"app","data","profiles.dpapi")))
+            .Append(Path.Combine(parent,"TideIsle-1.2","data","profiles.dpapi"))
+            .Append(Path.Combine(parent,"TideIsle-1.1","data","profiles.dpapi"))
+            .Append(Path.Combine(parent,"TideIsle-1","data","profiles.dpapi"))
             .Append(Path.Combine(parent,"TideIsle","data","profiles.dpapi"))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Where(path => !path.Equals(Path.Combine(here,"data","profiles.dpapi"), StringComparison.OrdinalIgnoreCase) && File.Exists(path))
@@ -107,9 +110,12 @@ internal sealed partial class MainForm
             {
                 var button = new Button();
                 var baseDir = new FileInfo(path).Directory?.Parent;
-                var sourceFolder = baseDir?.Name=="TideIsle" ? "TideIsle-2.5" : baseDir?.Parent?.Name;
+                var sourceFolder = baseDir?.Name=="TideIsle-1.2" ? "TideIsle-1.2.0" : baseDir?.Name=="TideIsle-1.1" ? "TideIsle-1.1.0" : baseDir?.Name=="TideIsle-1" ? "TideIsle-1.0.0" : baseDir?.Name=="TideIsle" ? "TideIsle-2.5" : baseDir?.Parent?.Name;
                 ConfigureButton(button,sourceFolder switch
                 {
+                    "TideIsle-1.2.0" => "汐屿 TideIsle 1.2",
+                    "TideIsle-1.1.0" => "汐屿 TideIsle 1.1",
+                    "TideIsle-1.0.0" => "汐屿 TideIsle 1.0",
                     "TideIsle-2.5" => "汐屿 TideIsle 2.5",
                     "PrivateLink-Next-2.4" => "PrivateLink Next 2.4", "PrivateLink-Next-2.3" => "PrivateLink Next 2.3", "PrivateLink-Next-2.2" => "PrivateLink Next 2.2",
                     "PrivateLink-Next" => "PrivateLink Next 2.1",
@@ -166,16 +172,18 @@ internal sealed partial class MainForm
         _nodeEditor.Visible = _mode.Visible = !running && !pending;
         _lockedMode.Visible = running || pending;
         _lockedMode.Text = IsProxyMode() ? "系统代理" : "整台电脑";
-        _modeHint.Text = running || pending ? (IsProxyMode() ? "仅限遵循系统代理的应用" : "国内直连，海外走节点") :
+        _modeHint.Text = running || pending ? RoutingSummary :
             IsProxyMode() ? "部分游戏和应用不会使用系统代理" : "使用此模式需要管理员权限";
         var name = _profile?.Name ?? "";
         _nodeHeading.Text = running || pending ? "所选节点    " + (name.Length > 42 ? name[..42] + "…" : name) : "选择节点";
         _copyIp.Visible = running && !pending;
+        _monitor.Enabled=_mobile.Enabled=_review.Enabled=!pending && !busy;
+        _mobile.Visible=_review.Visible=!empty;
         _environment.Visible = !pending;
         _profileHint.Text = running || pending ? "更换节点或模式前，请先断开。" :
             _profile == null ? "请选择节点" : $"已选择 {_profile.ProtocolDisplayName}   ·   " +
             (_profiles.SelectedIndex == 0 ? "默认节点" : "可在节点管理中设为默认");
-        if (_tray != null) _tray.Text = "汐屿 TideIsle 1.0  ·  " + (pending ? "连接中" : running ? _failedChecks > 0 ? "等待复查" : "已连接" : "未连接");
+        if (_tray != null) _tray.Text = "汐屿 TideIsle 1.4  ·  " + (pending ? "连接中" : running ? _failedChecks > 0 ? "等待复查" : "已连接" : "未连接");
         _welcome.Visible = empty;
         _connectionCard.Visible = !empty;
         _nodeCard.Visible = !empty && (!running || pending);
@@ -183,21 +191,21 @@ internal sealed partial class MainForm
         _activeName.Text = running && !pending ? "当前节点  /  " + (name.Length > 24 ? name[..24]+"…" : name) : "连接状态";
         _environment.Enabled = !pending && !busy;
         _serverSetup.Enabled = _legacy.Enabled = _paste.Enabled = _choose.Enabled = !_catalogBlocked && !busy;
-        _title.Text = empty ? "添加第一个节点" : running && !pending ? "实时网络" : "我的连接";
+        _title.Text = empty ? "第一步，选择接入方式" : running && !pending ? "实时网络" : "我的连接";
         _guide.Text = _catalogBlocked ? "已有节点文件无法读取。请用原 Windows 账户打开，或先备份并检查新版的节点文件。"
-            : empty ? "节点决定海外流量从哪里访问网络。根据你手头的资料，任选一种方式。"
+            : empty ? "下面三种方式任选一种。已有节点无需登录服务器。"
             : pending ? _reconnecting ? "连接中断，正在尝试恢复。点击“取消连接”可停止重试。" : "请等待验证完成，需要停止时点击“取消连接”。"
             : running ? _state.Text.Contains("受限") ? "部分网站检查异常。请先尝试访问目标网站，再点“立即检查”。"
                 : _failedChecks > 0 ? "暂时无法确认出口，正在自动复查。也可以点击“立即检查”。"
                 : "显示本机核心处理的流量，含直连和内部转发，不代表服务器计费流量。"
             : _state.Text.Contains("出口异常") ? "出口与预期不符，已断开。请检查节点和其他代理设置后再连接。"
             : _state.Text.Contains("核心已退出") ? "自动重连已停止。请先确认网络可用，再点击“重新连接”。"
-            : _retryHint ?? "确认节点和运行模式后即可连接。国内及局域网流量默认直连。";
+            : _retryHint ?? "第二步，确认节点和模式，再点「一键连接」。整机模式需管理员权限。";
         _guide.ForeColor = _catalogBlocked || _retryHint != null || _failedChecks > 0 || _state.Text.Contains("出口异常")
             ? Color.FromArgb(153,63,31) : TextMuted;
         _connect.Text = _retryHint is null && !_state.Text.Contains("核心已退出") ? "一键连接" : "重新连接";
         _welcomeHint.Text = _catalogBlocked ? "为防止覆盖，已暂停导入。请确认登录账户后重新打开应用。" :
-            "还没有节点？请先向服务提供者获取链接，或准备一台自己的 VPS。";
+            "没有节点或 VPS？可以先点「服务器看板 → 体验示例」，无需填写密码。";
         _disconnect.Text = pending ? "取消连接" : "断开连接";
         _connect.Visible = !pending && !running;
         _disconnect.Visible = pending || running;
@@ -227,4 +235,3 @@ internal sealed partial class MainForm
         _ => "请确认本机可以上网，再重新连接或换一个节点。详情见活动记录。"
     };
 }
-

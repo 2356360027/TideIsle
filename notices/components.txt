@@ -1,10 +1,7 @@
-TideIsle 1.0.0
+TideIsle 1.4.0 · Windows
 Included runtime and upstream source references
 sing-box 1.14.0   https://github.com/SagerNet/sing-box/tree/v1.14.0
 Wintun 0.14.1     https://www.wintun.net/
 SSH.NET           https://github.com/sshnet/SSH.NET
 .NET              https://github.com/dotnet/runtime
 Bouncy Castle     https://github.com/bcgit/bc-csharp
-
-
-

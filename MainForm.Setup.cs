@@ -90,6 +90,8 @@ internal sealed partial class MainForm
 
     internal sealed class SetupDialog : Form
     {
+        private readonly TextBox _user=new(){Text="root",Dock=DockStyle.Top,MaxLength=64,AccessibleName="SSH 登录名"};
+        private readonly CheckBox _docker=new(){Text="Docker 容器部署 · 验证成功后自动连接（仅限空白服务器）",AutoSize=true};
         private readonly TextBox _host = new() { PlaceholderText = "例如 203.0.113.42", MaxLength = 80 };
         private readonly TextBox _port = new() { Text = "22", MaxLength = 12 };
         private readonly ComboBox _method = new() { DropDownStyle = ComboBoxStyle.DropDownList };
@@ -120,7 +122,7 @@ internal sealed partial class MainForm
             AutoScaleMode = AutoScaleMode.Dpi;
             Font = new Font("Microsoft YaHei UI", 10);
             BackColor = PageBackground;
-            ClientSize = new Size(646, server ? 620 : 410);
+            ClientSize = new Size(646, server ? 760 : 410);
             MinimumSize = new Size(490, 340);
             StartPosition = FormStartPosition.CenterParent;
             Shown += (_,_) => FitDesktop(this);
@@ -147,7 +149,7 @@ internal sealed partial class MainForm
             if (server)
             {
                 AddRow(card, _inputs);
-                AddRow(_inputs, TextLabel("适用系统为 Ubuntu 或 Debian（systemd）。需要 root 登录权限。", 9, TextMuted), 14);
+                AddRow(_inputs, TextLabel("Ubuntu / Debian · 使用 root 或具备免密 sudo 权限的 SSH 账户。", 9, TextMuted), 14);
                 var row = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 2, RowCount = 2, Margin = Padding.Empty };
                 row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70));
                 row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30));
@@ -161,8 +163,12 @@ internal sealed partial class MainForm
                 row.Controls.Add(_host, 0, 1);
                 row.Controls.Add(_port, 1, 1);
                 AddRow(_inputs, row, 14);
+                AddRow(_inputs,TextLabel("SSH 登录名",10,TextPrimary,FontStyle.Bold),6);
+                AddRow(_inputs,_user,10);
+                AddRow(_inputs,_docker,12);
+                _docker.CheckedChanged+=(_,_)=>_serverNote.Text=_docker.Checked?"Hysteria2 · 云防火墙需允许 UDP 24443。将先核对 SSH 指纹并确认安装。":"使用系统服务部署。请准备 SSH 主机指纹。";
                 AddRow(_inputs, TextLabel("登录方式", 10, TextPrimary, FontStyle.Bold), 6);
-                _method.Items.AddRange(["root 密码", "SSH 私钥文件"]);
+                _method.Items.AddRange(["SSH 密码", "SSH 私钥文件"]);
                 _method.Dock = _password.Dock = DockStyle.Top;
                 _method.AccessibleName = "登录方式";
                 AddRow(_inputs, _method, 12);
@@ -186,7 +192,7 @@ internal sealed partial class MainForm
                 {
                     _password.Clear();
                     _key.Visible = _method.SelectedIndex == 1;
-                    _password.AccessibleName = _credential.Text = _method.SelectedIndex == 1 ? "私钥口令（未加密请留空）" : "root 密码";
+                    _password.AccessibleName = _credential.Text = _method.SelectedIndex == 1 ? "私钥口令（未加密请留空）" : "SSH 密码";
                 };
                 _method.SelectedIndex = 0;
                 ConfigureLabel(_serverNote, "登录信息仅用于本次检查。请准备云厂商提供的 SSH 主机指纹。", 9, TextMuted);
@@ -267,6 +273,11 @@ internal sealed partial class MainForm
         {
             if (_job != null) return;
             var ip = _host.Text.Trim();
+            var login=_user.Text.Trim();
+            bool docker=_docker.Checked;
+            if(!_local&&_import==null&&!System.Text.RegularExpressions.Regex.IsMatch(login,"^[a-zA-Z_][a-zA-Z0-9_.-]{0,63}$")){
+                InvalidField(_user,"请填写有效的 SSH 登录名。");return;
+            }
             int port = 22;
             var key = _method.SelectedIndex == 1 ? _keyPath : null;
             if (!_local && _import == null)
@@ -280,7 +291,7 @@ internal sealed partial class MainForm
                 { InvalidField(_port,"SSH 端口须为 1 到 65535 之间的整数。"); return; }
                 port = entered;
                 if (_method.SelectedIndex == 1 && key == null) { InvalidField(_key, "请选择 SSH 私钥文件，不能使用 .pub 公钥文件。"); return; }
-                if (key == null && _password.Text.Length == 0) { InvalidField(_password,"请填写服务器的 root 密码。使用私钥登录时，请切换登录方式。"); return; }
+                if (key == null && _password.Text.Length == 0) { InvalidField(_password,"请填写服务器的 SSH 密码。使用私钥登录时，请切换登录方式。"); return; }
             }
             using var pending = new CancellationTokenSource();
             _job = pending;
@@ -311,7 +322,7 @@ internal sealed partial class MainForm
                     var nodes = _import;
                     if (nodes == null)
                     {
-                        var remote = await Task.Run(() => ServerSetup.Connect(ip, port, secret, key, Confirm, Status, Writing, token), token);
+                        var remote = await Task.Run(() => ServerSetup.Connect(ip, port, secret, key, Confirm, Status, Writing, token,login,docker), token);
                         secret = "";
                         nodes = remote.Nodes;
                         note = remote.Note;
@@ -330,6 +341,7 @@ internal sealed partial class MainForm
                 _phase.ForeColor = Accent;
                 _done = true;
                 _cancel.Visible = Saved;
+                if(Saved&&docker){ConnectNow=true;BeginInvoke(new Action(Close));}
             }
             catch (Exception ex)
             {
@@ -341,8 +353,8 @@ internal sealed partial class MainForm
                 _status.ForeColor = Color.FromArgb(151, 59, 30);
                 Status(note + (pending.IsCancellationRequested || ex is OperationCanceledException ? "已取消。已完成的服务端操作会保留，可重新检查。" : ex switch
                 {
-                    SetupIssue issue => issue.Message,
-                    SshAuthenticationException => "登录失败。请检查 root 密码或私钥，以及云厂商允许的登录方式。",
+                    SetupIssue issue => docker?issue.Message+" 请核对 UDP 24443 和免密 sudo。":issue.Message,
+                    SshAuthenticationException => "登录失败。请检查 SSH 密码或私钥，以及云厂商允许的登录方式。",
                     SshException or System.Net.Sockets.SocketException => "SSH 连接失败。请核对地址、端口、主机指纹和云防火墙。若部署中断，请重新检查服务器状态。",
                     IOException or UnauthorizedAccessException => "无法访问文件。请检查私钥路径，并确保程序所在文件夹可写。",
                     _ => "操作未完成。请检查登录信息和网络后重试。已有节点将保留。"
@@ -364,4 +376,3 @@ internal sealed partial class MainForm
         }
     }
 }
-

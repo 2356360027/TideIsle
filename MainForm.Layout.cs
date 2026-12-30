@@ -16,7 +16,7 @@ internal sealed partial class MainForm
         AutoScaleMode = AutoScaleMode.Dpi;
         Font = new Font("Microsoft YaHei UI", 9F);
         Icon = new Icon(SetupRuntime.Resource("icon"));
-        Text = "汐屿 TideIsle 1.0  ·  连接中心";
+        Text = "汐屿 TideIsle 1.4  ·  连接中心";
         BackColor = PageBackground;
         ClientSize = new Size(1120, 720);
         MinimumSize = new Size(720, 480);
@@ -51,7 +51,8 @@ internal sealed partial class MainForm
         header.Controls.Add(heading,1,0);
         var map = new Art("map"){ Size=new Size(192,80), Anchor=AnchorStyles.Right, Margin=new Padding(0,0,7,0) };
         header.Controls.Add(map,2,0);
-        AddRow(dashboard, header, 14);
+        AddRow(dashboard, header, 10);
+        AddRow(dashboard, Shortcuts(), 12);
         AddRow(dashboard, _welcome = BuildWelcome(), 14);
         AddRow(dashboard, _nodeCard = BuildProfileCard(), 14);
         AddRow(dashboard, _connectionCard = BuildConnectionCard(), 14);
@@ -167,7 +168,7 @@ internal sealed partial class MainForm
         wordmark.TextAlign=ContentAlignment.MiddleLeft;
         brand.Controls.Add(wordmark,1,0);
         AddRow(sidebar, brand, 8);
-        AddRow(sidebar, TextLabel("               T I D E I S L E   1.0",8,Accent,FontStyle.Bold),40);
+        AddRow(sidebar, TextLabel("               T I D E I S L E   1.4",8,Accent,FontStyle.Bold),40);
         var dim = Color.FromArgb(189,211,221);
         AddRow(_steps, TextLabel("连接步骤", 9, dim), 14);
         foreach (var label in new[]{ _stepOne, _stepTwo, _stepThree })
@@ -222,7 +223,21 @@ internal sealed partial class MainForm
         ConfigureLabel(_ip, "出口 IP  ·  未检测", 10, Color.FromArgb(232,245,248));
         AddRow(status, _ip, 4);
         ConfigureLabel(_lastChecked, "尚未检查网络", 8.5F, Color.FromArgb(197,222,231));
-        AddRow(status, _lastChecked);
+        AddRow(status, _lastChecked, 6);
+        _smartRouting.Name = "SmartRouting";
+        void RouteLabel() => _smartRouting.Text = _smartRouting.Checked ? "智能分流 · 国内直连，海外走 VPN" : "智能分流已关 · 公网走 VPN";
+        _smartRouting.AutoSize = true;
+        _smartRouting.ForeColor = Color.White;
+        try { _smartRouting.Checked = !File.Exists(RoutingFile) || File.ReadAllText(RoutingFile).Trim()=="smart"; }
+        catch { _smartRouting.Checked=false; }
+        RouteLabel();
+        _smartRouting.CheckedChanged += (_,_) => {
+            RouteLabel();
+            try { SecureFiles.Write(RoutingFile, _smartRouting.Checked ? "smart" : "vpn"); }
+            catch { MessageBox.Show(this,"未能保存偏好，本次选择仍有效。请检查程序目录的写入权限。"); }
+            UpdateModeHint();
+        };
+        AddRow(status, _smartRouting);
         columns.Controls.Add(status, 0, 0);
 
         var settings = Stack();
@@ -411,5 +426,3 @@ internal sealed partial class MainForm
         button.Cursor = Cursors.Hand;
     }
 }
-
-

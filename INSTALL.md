@@ -1,10 +1,10 @@
-# 汐屿 1.0.0 安装与首次连接
+# 汐屿 1.4.0 安装与首次连接
 
-[返回项目主页](README.md) · [下载正式版](https://github.com/2356360027/TideIsle/releases/tag/v1.0.0) · [常见问题](#遇到问题)
+[返回项目主页](README.md) · [安卓与新版上手](新版功能.md) · [常见问题](#遇到问题)
 
 ## 1　先确认能否使用
 
-- **电脑**　按 Win + I 打开「系统 → 系统信息」或「关于」，查看系统类型。发行版面向 Windows 10 或 11、64 位操作系统和 x64 处理器。没有提供原生 ARM64、32 位、macOS、手机或 Linux 桌面版。
+- **电脑**　按 Win + I 打开「系统 → 系统信息」或「关于」，查看系统类型。发行版面向 Windows 10 或 11、64 位操作系统和 x64 处理器。Windows 暂无原生 ARM64、32 位版本。安卓手机请看[手机版指南](新版功能.md)。
 - **网络**　电脑需要能上网，且能访问所选节点和验证服务。网卡已连接不等于线路可用。
 - **接入资料**　已有可信节点链接、兼容的 sing-box 配置、同账户的旧档案或可管理的 VPS，任选一种。只有网页地址、服务器 IP 或购买凭证，无法直接作为节点使用。软件不提供公共节点、订阅或服务器。
 - **权限**　安装版面向当前账户。便携版需要能写入解压目录。整机模式需要管理员权限。没有提权条件时，可对支持系统代理的软件使用代理模式。
@@ -13,22 +13,22 @@
 
 ## 2　下载正确的文件
 
-进入 [v1.0.0](https://github.com/2356360027/TideIsle/releases/tag/v1.0.0)，展开 **Assets**。首次使用建议选 MSI。下载一种包，再下载 SHA256SUMS.txt。
+打开 [Windows 下载目录](windows/downloads)。首次使用建议选 MSI。校验清单为 SHA256SUMS.txt。
 
 | 看到的文件 | 应该怎么做 |
 | --- | --- |
-| TideIsle-1.0.0-win-x64.msi | 选择第 3A 步，安装后可以从开始菜单打开 |
-| TideIsle-1.0.0-win-x64.zip | 选择第 3B 步，适合独立目录试用 |
+| TideIsle-1.4.0-win-x64.msi | 选择第 3A 步，安装后可以从开始菜单打开 |
+| TideIsle-1.4.0-win-x64.zip | 选择第 3B 步，适合独立目录试用 |
 | SHA256SUMS.txt | 纯文本校验值，不能启动软件 |
 | Source code | 源码归档，普通用户无需下载 |
 
-若下载链接失效，请从[最新发行页](https://github.com/2356360027/TideIsle/releases/latest)重新选择附件。不要把个人登录口令或令牌发给别人。
+若下载链接失效，请从[项目首页](README.md#下载安装)重新选择安装包。不要把个人登录口令或令牌发给别人。
 
 **下载后核对文件。** 在下载目录的空白处右键打开终端，选择 PowerShell。按下载类型执行其中一行。
 
 ~~~powershell
-Get-FileHash -Algorithm SHA256 .\TideIsle-1.0.0-win-x64.msi
-Get-FileHash -Algorithm SHA256 .\TideIsle-1.0.0-win-x64.zip
+Get-FileHash -Algorithm SHA256 .\TideIsle-1.4.0-win-x64.msi
+Get-FileHash -Algorithm SHA256 .\TideIsle-1.4.0-win-x64.zip
 ~~~
 
 把 Hash 列与 SHA256SUMS.txt 中同名文件的 64 位十六进制值逐位比对。页面和校验文件应来自可信账户。哈希用于验证文件一致性。构建未签名，系统可能提示未知发布者。来源不确定、文件不一致或设备策略禁止时请停止，不要关闭安全防护。
@@ -36,10 +36,10 @@ Get-FileHash -Algorithm SHA256 .\TideIsle-1.0.0-win-x64.zip
 ## 3A　安装版
 
 1. 保存手头工作。如需保持当前 VPN 连接，可以先完成下载和校验，等允许短暂断网时再切换。
-2. 双击 MSI，按 Windows Installer 提示完成安装。安装位置为 %LOCALAPPDATA%\TideIsle-1。无需另装 .NET、SSH 客户端、sing-box 或 Wintun。
+2. 双击 MSI，按 Windows Installer 提示完成安装。安装位置为 %LOCALAPPDATA%\TideIsle-1.4。无需另装 .NET、SSH 客户端、sing-box 或 Wintun。
 3. 原来使用 2.5 或 PrivateLink 的用户，先断开并从托盘完全退出旧版。不要让两个客户端同时接管网络。
-4. 打开「开始」，搜索 **TideIsle 1.0**。若找不到，在资源管理器地址栏输入 %LOCALAPPDATA%\TideIsle-1，查看是否有 TideIsle.exe。安装版的本地操作指南名为 QuickStart.txt。
-5. 启动后确认标题为「汐屿 TideIsle 1.0」。第一次打开没有节点时，应看到下面三个入口。
+4. 打开「开始」，搜索 **TideIsle 1.4**。若找不到，在资源管理器地址栏输入 %LOCALAPPDATA%\TideIsle-1.4，查看是否有 TideIsle.exe。安装版的本地操作指南名为 QuickStart.txt。
+5. 启动后确认标题为「汐屿 TideIsle 1.4」。第一次打开没有节点时，应看到下面三个入口。
 
 ## 3B　便携版
 
@@ -66,7 +66,9 @@ Get-FileHash -Algorithm SHA256 .\TideIsle-1.0.0-win-x64.zip
 
 ### 我有一台自己管理的服务器
 
-只有需要部署或取回自建节点时才使用「配置服务器」。准备受支持的 Ubuntu 或 Debian VPS、systemd、公网 IPv4、SSH 端口、root 登录凭据和从可信渠道获得的主机指纹。确认主机指纹匹配后再继续。已有可用节点的用户可跳过这一节。
+新租的空白服务器可使用 [Docker 一键配置教程](windows/SERVER.md)。该模式需放行 UDP 24443，检查并授权安装后会验证节点并尝试自动连接。已有可用节点请直接导入。
+
+只有需要部署或取回自建节点时才使用「配置服务器」。准备受支持的 Ubuntu 或 Debian VPS、systemd、公网 IPv4、SSH 端口、root 或免密 sudo 账户登录凭据和从可信渠道获得的主机指纹。确认主机指纹匹配后再继续。已有可用节点的用户可跳过这一节。
 
 ![服务器设置向导示例](setup.png)
 
@@ -99,6 +101,6 @@ Get-FileHash -Algorithm SHA256 .\TideIsle-1.0.0-win-x64.zip
 
 ## 6　退出、卸载和回退
 
-连接中关闭窗口可能只会隐藏到托盘。先点「断开并退出」，再安装其他版本或卸载。安装版在 Windows「设置 → 应用 → 已安装的应用」中搜索 TideIsle 1.0 并卸载。程序运行后生成的资料可能保留，请先确认备份和恢复方式。便携版无需运行卸载程序。
+连接中关闭窗口可能只会隐藏到托盘。先点「断开并退出」，再安装其他版本或卸载。安装版在 Windows「设置 → 应用 → 已安装的应用」中搜索 TideIsle 1.4 并卸载。程序运行后生成的资料可能保留，请先确认备份和恢复方式。便携版无需运行卸载程序。
 
 如果要回退，完全退出 1.0 后再运行原目录中的旧版。旧包带有构建路径，已撤下 GitHub 发行附件。之前下载的副本不会自动消失，请不要再次分发。

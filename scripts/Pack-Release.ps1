@@ -4,9 +4,9 @@ param([string]$App='app',[string]$Output='dist')
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $exe=Get-Item (Join-Path $App 'TideIsle.exe')
-if($exe.VersionInfo.FileVersion -ne '1.0.0.0'){throw 'Build TideIsle 1.0.0 first'}
+if($exe.VersionInfo.FileVersion -ne '1.4.0.0'){throw 'Build TideIsle 1.4.0 first'}
 & "$PSScriptRoot/Test-ReleasePrivacy.ps1" -Executable $exe.FullName
-$base='TideIsle-1.0.0-win-x64'
+$base='TideIsle-1.4.0-win-x64'
 $dist=New-Item -ItemType Directory -Path $Output
 $pkg=New-Item -ItemType Directory -Path (Join-Path $dist 'portable')
 Copy-Item -LiteralPath $exe.FullName,(Join-Path $root '快速开始.txt') -Destination $pkg
